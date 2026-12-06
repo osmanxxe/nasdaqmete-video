@@ -32,11 +32,12 @@ bu çalışmayı atla ve "zaten planlı" diye raporla.
   - `ogle` çalışması ABD piyasası kapalıyken olur → liste son seansın kapanış yükselenleridir ("dün" de).
   - `aksam` çalışması seans içidir → liste canlıdır ("bugün şu an" de).
 - Hafta sonu: haftanın en çok yükselenlerini web aramasıyla bul (ör. "top gaining stocks this week"), haftalık yüzdeyi kullan.
-- **ŞART: Hisse en az %70 yükselmiş olmalı.** Önce günlük yükselişe bak (`day_gainers`, gerekirse `small_cap_gainers` ve
-  `aggressive_small_caps` screener'ları, `count=100`, yüzdeye göre sırala). Günlükte %70+ yoksa haftalık, o da yoksa aylık
-  %70+ yükselen hisseyi web aramasıyla bul ve videoda/metinde dönemi açıkça söyle ("bu hafta %85", "son 1 ayda %120").
-  %70+ hisse hiç bulunamazsa hiçbir şey paylaşma ve bunu raporla.
-- Kurallar: listedeki gerçek yükselenlerden seç; Nvidia/Apple gibi dev şirketleri (piyasa değeri > 200 milyar $) ve 1 $ altı hisseleri atla.
+- **ŞART: Hisse en az %70 yükselmiş olmalı.**
+  - **Hafta içi (Pzt–Cuma): SADECE gün içi/günlük yükselenler.** `day_gainers`, `small_cap_gainers`, `aggressive_small_caps`
+    screener'larına bak (`count=100`, `regularMarketChangePercent`'e göre sırala). %70+ bulmak için küçük şirketler ve 1 $ altı
+    hisseler de olabilir (en az 0,10 $). Haftalık/aylık yükselişe geçme. Hiç %70+ günlük yükselen yoksa paylaşma ve raporla.
+  - **Hafta sonu (Cmt–Paz): haftanın en çok yükselenleri** (web araması), haftalık yüzdesi %70+ olanlardan seç; videoda "bu hafta" de.
+- Kurallar: listedeki gerçek yükselenlerden seç; Nvidia/Apple gibi dev şirketleri (piyasa değeri > 200 milyar $) atla.
   `log.json`'daki son 6 kayıtta olan hisseyi tekrar seçme. Aynı gün öğlen ve akşam farklı hisse olsun.
 - Seçtiğin hisse için neden yükseldiğini web aramasıyla bul (1–2 arama). Bulamazsan "belirgin bir haber yokken" de, uydurma.
 
@@ -59,7 +60,12 @@ Her video aynı formattadır: Cemil ile Rıza'nın sesli mesajlaşması. Ton **i
   "kafayı yiyeceğim", "ekran görüntüsü aldım", "kimseye söyleme", "bunu kimse konuşmuyor", "sona kadar izle", "efsane",
   "uçtu gitti", "roket gibi", "trene binemedik", "kaçan balık büyük olur".
 - `text` (ekranda görünen) rakamları sayıyla, emoji ile; `say` (seslendirilen) rakamları yazıyla
-  ("yüzde otuz dokuz", "on üç bin dokuz yüz lira") ve gerekirse ses etiketleri ([excited], [laughs], [annoyed], [shocked], [whispers]).
+  ("yüzde otuz dokuz", "on üç bin dokuz yüz lira").
+- **Duygu efektleri ŞART (gerçekçi dursun):** `say` metninde HER mesajda en az bir eleven_v3 ses etiketi kullan, cümlenin
+  başına ya da ortasına koy. Örnekler: [laughs], [laughing hard], [giggles], [sighs], [groans], [angry], [frustrated],
+  [annoyed], [sad], [crying], [shocked], [gasps], [excited], [whispers], [sarcastic], [nervous], [screaming].
+  Duyguyu sahneye uydur: Rıza kaybını öğrenince [gasps]/[crying]/[groans], Cemil dalga geçerken [laughs]/[sarcastic],
+  şaşkınlıkta [shocked], sinirde [angry]/[frustrated]. Ör: "[gasps] Ne?! [crying] Ben bunu neden kaçırdım ya..." 
 - Kanca başlığı (`hook`): 2 satır, büyük harf vurgulu, merak uyandıran (ör. "HABER YOK, AÇIKLAMA YOK...\\nhisse UÇTU 🤡").
 
 `work/spec.json` dosyasını şu şekilde yaz:
