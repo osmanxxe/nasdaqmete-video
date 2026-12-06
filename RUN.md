@@ -1,0 +1,82 @@
+# nasdaqmete günlük video akışı
+
+Bu dosya zamanlanmış görevin her çalışmada uyguladığı talimattır. Her çalışma sıfırdan başlar.
+Kullanıcıya soru sorma; bir adım başarısız olursa **hiçbir şey paylaşma**, hatayı bildir ve dur.
+
+## 0. Hazırlık
+- Repo: `osmanxxe/nasdaqmete-video` (yalnızca bu repo; `onurbey-2`'ye ASLA dokunma).
+- Slot: görev metni `SLOT=ogle` veya `SLOT=aksam` der.
+  - `ogle`  → Instagram 13:30, YouTube 15:00 (Europe/Istanbul, +03:00)
+  - `aksam` → Instagram 20:30, YouTube 22:00
+- Buffer org `6b1494829a5817de0a00fe97`
+  - Instagram (nasdaqmete): `6b1496888541f09ecb5daea3`
+  - YouTube (Berat Yıldırım): `6b149bab8541f09ecb5e448a`
+- ElevenLabs sesleri (model `eleven_v3`, `generations_count: 1`):
+  - Cemil (bilgiç, alaycı, soldaki kişi): `djCrLiIhRk9t9j1Zxmy4` (Semih Bal)
+  - Rıza (saf, hep geç kalan, telefonun sahibi, sağdaki kişi): `TA7RCSTD5b2z14h1TDTX` (Piko)
+
+## 1. Hisse seç
+- Hafta içi (Pzt–Cuma):
+  `curl -s -A "Mozilla/5.0" "https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=day_gainers&count=25"`
+  - `ogle` çalışması ABD piyasası kapalıyken olur → liste son seansın kapanış yükselenleridir ("dün" de).
+  - `aksam` çalışması seans içidir → liste canlıdır ("bugün şu an" de).
+- Hafta sonu: haftanın en çok yükselenlerini web aramasıyla bul (ör. "top gaining stocks this week"), haftalık yüzdeyi kullan.
+- Kurallar: listedeki gerçek yükselenlerden seç; Nvidia/Apple gibi dev şirketleri (piyasa değeri > 200 milyar $) ve 1 $ altı hisseleri atla.
+  `log.json`'daki son 6 kayıtta olan hisseyi tekrar seçme. Aynı gün öğlen ve akşam farklı hisse olsun.
+- Seçtiğin hisse için neden yükseldiğini web aramasıyla bul (1–2 arama). Bulamazsan "belirgin bir haber yokken" de, uydurma.
+
+## 2. Senaryo yaz (FORMAT HİÇ DEĞİŞMEZ)
+Her video aynı formattadır: Cemil ile Rıza'nın sesli mesajlaşması. Ton **ironik, komik, viral**.
+- 5–6 mesaj, toplam konuşma ~15–20 sn. Kısa, vurucu cümleler.
+- İlk mesaj merak uyandıran kanca olsun. Bir mesajda "10 bin lira koysaydın X TL olurdu" sonucu verilir ve o mesaja `card` eklenir.
+  X = 10000 × (1 + yüzde/100), yuvarla, Türkçe binlik ayırıcıyla yaz (13.900).
+- Son mesaj takip çağrısına bağlansın (ör. "Çünkü sayfayı takip etmiyorsun 😂", "Takip ediyorum artık!").
+- Hisseye kod ile hitap et ("LSCC hissesi"); şirket adını sadece Tesla gibi çok bilinenlerde kullan.
+- İroni kalıpları (her seferinde farklısını seç, zamanla yenilerini üret): Rıza tam yükselişten önce satmıştır; Rıza "iki ekmek alırdık" der;
+  Rıza alınca hisse düşer; annesi/kuzeni almıştır; haberi geç duymuştur; Cemil "tebrikler 👏" diye dalga geçer.
+  Viral ifadeler serpiştir: "abi bu ne ya", "sessiz sedasız", "kimse konuşmuyor ama", "ben zaten demiştim", "bu hafta kaçıran ağlıyor".
+- `text` (ekranda görünen) rakamları sayıyla, emoji ile; `say` (seslendirilen) rakamları yazıyla
+  ("yüzde otuz dokuz", "on üç bin dokuz yüz lira") ve gerekirse ses etiketleri ([excited], [laughs], [annoyed], [shocked], [whispers]).
+- Kanca başlığı (`hook`): 2 satır, büyük harf vurgulu, merak uyandıran (ör. "HABER YOK, AÇIKLAMA YOK...\\nhisse UÇTU 🤡").
+
+`work/spec.json` dosyasını şu şekilde yaz:
+```json
+{"contact":"Cemil","avatar_color":[240,120,60],
+ "hook":"SATIR 1\nsatır 2 😳",
+ "disclaimer":"Yaklaşık hesap, kur farkı hariç · Yatırım tavsiyesi değildir",
+ "msgs":[
+  {"side":"L","audio":"01.mp3","text":"...","say":"...","time":"13:02"},
+  {"side":"R","audio":"02.mp3","text":"...","say":"...","time":"13:02"},
+  {"side":"L","audio":"03.mp3","text":"...","say":"...","time":"13:03","card":{"ticker":"LSCC","pct":39,"from":10000}}
+ ]}
+```
+`side`: L = Cemil, R = Rıza. `time` saatleri slot saatine yakın olsun.
+
+## 3. Sesler
+Her mesaj için ElevenLabs bağlayıcısı `creative_generate_speech` (flow oluştur: `creative_create_flow`, hepsine aynı `flow_id`;
+`model_id: eleven_v3`, `generations_count: 1`, `prompt` = `say`, sese göre `voice_id`). Hepsini başlat, ~15 sn bekle,
+sonra tek bir `creative_get_flow_run_status` çağrısıyla tüm `session_ids`'i sorgula; `media[].url` adreslerini
+sırayla `curl -s -o work/NN.mp3` ile indir. Her dosyanın HTTP 200 ve > 2 KB olduğunu kontrol et.
+Bir üretim başarısızsa o satırı bir kez yeniden üret; yine olmazsa dur ve hata bildir.
+
+## 4. Video
+`python3 chatvid.py work/spec.json videos/TARIH-SLOT-TICKER.mp4` (ör. `videos/2026-12-07-ogle-LSCC.mp4`).
+Çıktı `OK ... ['video', 'audio']` ile bitmeli. Ayrıca `ffprobe` ile ses akışı olduğunu doğrula. Yoksa paylaşma.
+
+## 5. Yayınla
+1. Videoyu repoya ekle, `log.json`'a `{"date":"...","slot":"...","ticker":"...","pct":...}` ekle, commit + push (main).
+   Videoların 20'den fazlası varsa en eskilerini `git rm` ile sil.
+2. Adres: `https://raw.githubusercontent.com/osmanxxe/nasdaqmete-video/main/videos/DOSYA.mp4`
+   `curl -sI` ile 200 döndüğünü doğrula (push sonrası 1–2 dk gecikebilir, 3 kez 20 sn arayla dene).
+3. Buffer `create_post` Instagram: `schedulingType: automatic`, `mode: customScheduled`, `dueAt` slotun IG saati,
+   `assets: [{"video":{"url":ADRES}}]`, `metadata.instagram: {"type":"reel","shouldShareToFeed":true}`.
+   `text` = **uzun açıklama** (1200–1800 karakter): güçlü ilk cümle (kanca) → hissenin ne iş yaptığı → neden ve ne kadar
+   yükseldiği (gerçek verilerle) → 10.000 TL örneği (yaklaşık, kur farkı hariç) → risk notu → "Her gün en çok yükselen hisseler için
+   takip et, kanal linki biyoda 🔔" → 8–12 etiket (#borsa #nasdaq #hisse #TICKER #yatırım #amerikanborsası ...). Yatırım tavsiyesi değildir notu.
+4. Buffer `create_post` YouTube: `dueAt` slotun YT saati, aynı video, `metadata.youtube: {"type":"short","title":BAŞLIK,"categoryId":"25","madeForKids":false}`.
+   Başlık ≤ 90 karakter, ör. "LSCC Nasdaq'ta 1 haftada %39 yükseldi 😳 10.000 TL ne olurdu? #shorts".
+   `text` = 3–5 satırlık kısa açıklama + 3–5 etiket.
+5. Her iki gönderinin `status`'unun `scheduled` olduğunu kontrol et.
+
+## 6. Rapor
+Kısa özet: hisse, yüzde, video dosyası, iki gönderinin saati. Hata olduysa ne olduğunu ve hiçbir şeyin paylaşılmadığını yaz.
