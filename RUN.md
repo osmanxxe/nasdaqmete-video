@@ -15,6 +15,10 @@ Kullanıcıya soru sorma; bir adım başarısız olursa **hiçbir şey paylaşma
   - Cemil (bilgiç, alaycı, soldaki kişi): `djCrLiIhRk9t9j1Zxmy4` (Semih Bal)
   - Rıza (saf, hep geç kalan, telefonun sahibi, sağdaki kişi): `TA7RCSTD5b2z14h1TDTX` (Piko)
 
+## 0.5 Çift paylaşım kontrolü
+Buffer `list_posts` ile (status scheduled/sent) bu slotun Instagram saatinin ±15 dk içinde zaten bir Instagram gönderisi varsa
+bu çalışmayı atla ve "zaten planlı" diye raporla.
+
 ## 1. Hisse seç
 - Hafta içi (Pzt–Cuma):
   `curl -s -A "Mozilla/5.0" "https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=day_gainers&count=25"`
