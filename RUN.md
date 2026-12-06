@@ -96,7 +96,7 @@ Her video aynı formattadır: Cemil ile Rıza'nın sesli mesajlaşması. Ton **i
   [annoyed], [sad], [crying], [shocked], [gasps], [excited], [whispers], [sarcastic], [nervous], [screaming].
   Duyguyu sahneye uydur: Rıza kaybını öğrenince [gasps]/[crying]/[groans], Cemil dalga geçerken [laughs]/[sarcastic],
   şaşkınlıkta [shocked], sinirde [angry]/[frustrated]. Ör: "[gasps] Ne?! [crying] Ben bunu neden kaçırdım ya..." 
-- Kanca başlığı (`hook`): 2 satır, büyük harf vurgulu, merak uyandıran (ör. "HABER YOK, AÇIKLAMA YOK...\\nhisse UÇTU 🤡").
+- Kanca başlığı (`hook`): 2 satır, **her satır en fazla ~24 karakter (emoji dahil), yoksa ekranda kenarlardan taşar**, büyük harf vurgulu, merak uyandıran (ör. "HABER YOK, AÇIKLAMA YOK...\\nhisse UÇTU 🤡").
 
 `work/spec.json` dosyasını şu şekilde yaz:
 ```json
