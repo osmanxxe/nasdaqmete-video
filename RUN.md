@@ -70,8 +70,9 @@ Bir üretim başarısızsa o satırı bir kez yeniden üret; yine olmazsa dur ve
 ## 5. Yayınla
 1. Videoyu repoya ekle, `log.json`'a `{"date":"...","slot":"...","ticker":"...","pct":...}` ekle, commit + push (main).
    Videoların 20'den fazlası varsa en eskilerini `git rm` ile sil.
-2. Adres: `https://raw.githubusercontent.com/osmanxxe/nasdaqmete-video/main/videos/DOSYA.mp4`
-   `curl -sI` ile 200 döndüğünü doğrula (push sonrası 1–2 dk gecikebilir, 3 kez 20 sn arayla dene).
+2. Adres (jsDelivr, doğru video/mp4 türüyle sunar): `https://cdn.jsdelivr.net/gh/osmanxxe/nasdaqmete-video@main/videos/DOSYA.mp4`
+   `curl -sI` ile `HTTP/2 200` ve `content-type: video/mp4` döndüğünü doğrula (push sonrası gecikebilir; 5 kez 30 sn arayla dene).
+   Olmazsa yedek: `https://raw.githubusercontent.com/osmanxxe/nasdaqmete-video/main/videos/DOSYA.mp4`.
 3. Buffer `create_post` Instagram: `schedulingType: automatic`, `mode: customScheduled`, `dueAt` slotun IG saati,
    `assets: [{"video":{"url":ADRES}}]`, `metadata.instagram: {"type":"reel","shouldShareToFeed":true}`.
    `text` = **uzun açıklama** (1200–1800 karakter): güçlü ilk cümle (kanca) → hissenin ne iş yaptığı → neden ve ne kadar
