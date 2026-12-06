@@ -52,6 +52,16 @@ bu çalışmayı atla ve "zaten planlı" diye raporla.
 - Seçtiğin hisse için neden yükseldiğini web aramasıyla bul (1–2 arama). Bulamazsan "belirgin bir haber yokken" de, uydurma.
 
 ## 2. Senaryo yaz (FORMAT HİÇ DEĞİŞMEZ)
+**İSİM / KANCA / MANTIK kuralları (her videoda uygula):**
+- **İsimler her videoda farklı olsun.** Bu dosyada geçen "Cemil" (bilgili, alaycı, soldaki) ve "Rıza" (saf/meraklı, sağdaki) sadece ROL adıdır;
+  her videoda yeni Türk erkek isimleri seç (ör. Kerem, Tuncay, Burak, Mert, Emre, Oğuz, Serkan, Barış, Cenk, Volkan, Tolga, Yiğit),
+  `log.json`'daki son 6 videoda kullanılan isimleri tekrar etme, `isimler` olarak kaydet. `spec.json`'daki `contact` = soldaki kişinin adı.
+- **Kanca "hisse yükseldi" diye başlamasın.** İlk mesaj ve ekrandaki `hook`, izleyiciyi merak ettiren, her videoda FARKLI bir açılış olsun:
+  "Oha, bugün çok ilginç bir şey oldu 😳", "Bunu kimse konuşmuyor ama...", "Dur dur, şunu duydun mu?", "Abi sen bunu görmedin mi?", "Haberi duyan herkes bir anda...",
+  "Bir şey itiraf edeceğim...", "Bugün borsada garip bir şey var". Yükseliş rakamı kancada değil, sohbetin ortasında açılsın.
+- **Sohbet MANTIKLI olsun:** haber/sebep → şirketin ne yaptığı → hisseye etkisi zinciri sohbette açıkça anlatılsın; izleyici "bunun hisseyle ne alakası var?" diye
+  sormasın. Karakterlerden biri bu soruyu sorsun, diğeri sade bir dille cevaplasın. Espri, gerçek sebepten ya da karakterin durumundan doğsun; sebepten bağımsız
+  saçma espri (ör. alakasız şifre/ekmek esprisi) YASAK. Doğrulanmamış şeyi kesin gibi söyleme ("söylenti", "korku çıktı", "açıkladı" gibi doğru fiil seç).
 Her video aynı formattadır: Cemil ile Rıza'nın sesli mesajlaşması. Ton **ironik, komik, viral**.
 - 5–6 mesaj, toplam konuşma ~15–20 sn. Kısa, vurucu cümleler.
 - İlk mesaj merak uyandıran kanca olsun. Bir mesajda "N lira koysaydın X TL olurdu" sonucu verilir ve o mesaja `card` eklenir.
@@ -113,7 +123,7 @@ Bir üretim başarısızsa o satırı bir kez yeniden üret; yine olmazsa dur ve
 Çıktı `OK ... ['video', 'audio']` ile bitmeli. Ayrıca `ffprobe` ile ses akışı olduğunu doğrula. Yoksa paylaşma.
 
 ## 5. Yayınla
-1. Videoyu repoya ekle, `log.json`'a `{"date":"...","slot":"...","ticker":"...","pct":...,"donem":"gün/hafta/ay","tutar":30000,"sesler":["voice_id1","voice_id2"],"senaryo":"..."}` ekle, commit + push (main).
+1. Videoyu repoya ekle, `log.json`'a `{"date":"...","slot":"...","ticker":"...","pct":...,"donem":"gün/hafta/ay","tutar":30000,"isimler":["Kerem","Tuncay"],"sesler":["voice_id1","voice_id2"],"senaryo":"..."}` ekle, commit + push (main).
    Videoların 20'den fazlası varsa en eskilerini `git rm` ile sil.
 2. Adres (jsDelivr, doğru video/mp4 türüyle sunar): `https://cdn.jsdelivr.net/gh/osmanxxe/nasdaqmete-video@main/videos/DOSYA.mp4`
    `curl -sI` ile `HTTP/2 200` ve `content-type: video/mp4` döndüğünü doğrula (push sonrası gecikebilir; 5 kez 30 sn arayla dene).
