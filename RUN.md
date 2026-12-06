@@ -3,6 +3,13 @@
 Bu dosya zamanlanmış görevin her çalışmada uyguladığı talimattır. Her çalışma sıfırdan başlar.
 Kullanıcıya soru sorma; bir adım başarısız olursa **hiçbir şey paylaşma**, hatayı bildir ve dur.
 
+## Kota tasarrufu (her zaman uy)
+- Az konuş, az düşün: ara açıklama yazma, sadece işi yap. Son rapor en fazla 5 satır.
+- Web araması en fazla 2 tane (hisse sebebi için). Sayfaları WebFetch ile okumak yerine arama özetleriyle yetin.
+- Dosyaları gereksiz yere okuma; chatvid.py'yi açma, sadece çalıştır. Videonun karelerine/ekran görüntüsüne bakma.
+- ElevenLabs durumunu tek bir `creative_get_flow_run_status` çağrısıyla sorgula (önce `sleep 15`); tamamlanmadıysa bir kez daha `sleep 15` + sorgu.
+- Bir adım iki denemede olmazsa uğraşmaya devam etme: dur ve hatayı raporla.
+
 ## 0. Hazırlık
 - Repo: `osmanxxe/nasdaqmete-video` (yalnızca bu repo; `onurbey-2`'ye ASLA dokunma).
 - Slot: görev metni `SLOT=ogle` veya `SLOT=aksam` der.
