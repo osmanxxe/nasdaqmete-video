@@ -10,6 +10,10 @@ Kullanıcıya soru sorma; bir adım başarısız olursa **hiçbir şey paylaşma
 - ElevenLabs durumunu tek bir `creative_get_flow_run_status` çağrısıyla sorgula (önce `sleep 15`); tamamlanmadıysa bir kez daha `sleep 15` + sorgu.
 - Bir adım iki denemede olmazsa uğraşmaya devam etme: dur ve hatayı raporla.
 
+## SERT KURAL: video en fazla 35 saniye
+Toplam süre **35 sn'yi asla geçmesin**. Senaryoyu baştan buna göre yaz: 5–6 mesaj, seslendirilen toplam ≤ 26 sn (mesaj başına ≤ ~70 karakter `say`).
+Sesleri indirince her mp3'ün süresini `ffprobe` ile topla; toplam > 26 sn ise paylaşma, en uzun mesajı kısaltıp yalnızca o satırı yeniden üret. Video bitince `ffprobe` ile süre ≤ 35 sn doğrula; değilse paylaşma ve raporla.
+
 ## 0. Hazırlık
 - Repo: `osmanxxe/nasdaqmete-video` (yalnızca bu repo; `onurbey-2`'ye ASLA dokunma).
 - Slot: görev metni `SLOT=ogle` veya `SLOT=aksam` der.
