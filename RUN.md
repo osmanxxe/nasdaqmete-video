@@ -18,9 +18,15 @@ Kullanıcıya soru sorma; bir adım başarısız olursa **hiçbir şey paylaşma
 - Buffer org `6b1494829a5817de0a00fe97`
   - Instagram (nasdaqmete): `6b1496888541f09ecb5daea3`
   - YouTube (Berat Yıldırım): `6b149bab8541f09ecb5e448a`
-- ElevenLabs sesleri (model `eleven_v3`, `generations_count: 1`):
-  - Cemil (bilgiç, alaycı, soldaki kişi): `djCrLiIhRk9t9j1Zxmy4` (Semih Bal)
-  - Rıza (saf, hep geç kalan, telefonun sahibi, sağdaki kişi): `TA7RCSTD5b2z14h1TDTX` (Piko)
+- ElevenLabs (model `eleven_v3`, `generations_count: 1`). **Her videoda farklı erkek sesleri**: iki karakter (Cemil = bilgiç/alaycı, soldaki;
+  Rıza = saf/hep geç kalan, sağdaki) de erkek. Aşağıdaki havuzdan seç; `log.json`'daki son 3 videoda kullanılan sesleri tekrar seçme,
+  aynı videoda iki karakter farklı ses olsun. Seçtiğin iki `voice_id`'yi `log.json`'a `sesler` olarak yaz. Yeni ses araması/aboneliği/ücretli ek yok;
+  tüm sesler aynı jeton/karakter fiyatındadır (ücretsiz ek bir seçenek yok), jeton tasarrufu kısa metinle sağlanır.
+  - `djCrLiIhRk9t9j1Zxmy4` Semih Bal (genç, sakin) · `TA7RCSTD5b2z14h1TDTX` Piko (genç, enerjik) · `Q5n6GDIjpN0pLOlycRFT` Yunus (genç, kendinden emin)
+  - `lxZLq5dcyw12UangGJgN` Cavit (enerjik, hızlı) · `7VqWGAWwo2HMrylfKrcm` Fatih Yıldırım (derin) · `ewgzwVywwo2pwiucAGxW` Fuat Han (samimi)
+  - `tILIOdKERNNbBHVEXk7I` Hasan Yasin (sıcak) · `c9eIhSvMHBxtYhLX4oBt` Orçun Togan (sıcak) · `z2ObNnp0E5ZGeTlSXkX0` Mert Aksoy (ciddi)
+  - Cemil için daha olgun/alaycı sesleri (Fatih, Fuat, Mert, Hasan), Rıza için genç/saf sesleri (Piko, Yunus, Semih, Cavit) tercih et.
+- Jeton tasarrufu: mesaj başına en fazla ~90 karakter `say`, toplam 5–6 mesaj; test amaçlı fazladan ses üretme.
 
 ## 0.5 Çift paylaşım kontrolü
 Buffer `list_posts` ile (status scheduled/sent) bu slotun Instagram saatinin ±15 dk içinde zaten bir Instagram gönderisi varsa
@@ -44,13 +50,23 @@ bu çalışmayı atla ve "zaten planlı" diye raporla.
 ## 2. Senaryo yaz (FORMAT HİÇ DEĞİŞMEZ)
 Her video aynı formattadır: Cemil ile Rıza'nın sesli mesajlaşması. Ton **ironik, komik, viral**.
 - 5–6 mesaj, toplam konuşma ~15–20 sn. Kısa, vurucu cümleler.
-- İlk mesaj merak uyandıran kanca olsun. Bir mesajda "10 bin lira koysaydın X TL olurdu" sonucu verilir ve o mesaja `card` eklenir.
-  X = 10000 × (1 + yüzde/100), yuvarla, Türkçe binlik ayırıcıyla yaz (13.900).
+- İlk mesaj merak uyandıran kanca olsun. Bir mesajda "N lira koysaydın X TL olurdu" sonucu verilir ve o mesaja `card` eklenir.
+  **N her videoda farklı olsun, hep 10.000 deme:** 15.000, 20.000, 30.000, 50.000, 75.000, 100.000, 250.000 gibi değişen yuvarlak tutarlar;
+  `log.json`'daki son 4 videoda kullanılan tutarı tekrar etme ve `tutar` olarak kaydet. Karttaki `from` = N.
+  X = N × (1 + yüzde/100), yuvarla, Türkçe binlik ayırıcıyla yaz (ör. 30.000 TL → %39 → 41.700 TL).
 - Son mesaj takip çağrısına bağlansın (ör. "Çünkü sayfayı takip etmiyorsun 😂", "Takip ediyorum artık!").
 - Hisseye kod ile hitap et ("LSCC hissesi"); şirket adını sadece Tesla gibi çok bilinenlerde kullan.
 - **HER VİDEODA FARKLI SOHBET.** `log.json`'daki son kayıtların `senaryo` alanına bak; aynı espriyi/kurguyu tekrar etme,
   her seferinde yeni bir durum yaz. Bitince kullandığın kurguyu 3–5 kelimeyle `log.json`'a `senaryo` olarak kaydet.
-- İroni kalıpları (her seferinde farklısını seç, zamanla yenilerini üret): Rıza tam yükselişten önce satmıştır; Rıza "iki ekmek alırdık" der;
+- **Sohbet kalitesi (saçma/tekrarlı olmasın):**
+  - "İki ekmek", "ben satınca roket olur" gibi espriler yasak/nadir: son 6 videoda geçtiyse kullanma; hiçbir kalıp art arda iki videoda tekrar etmesin.
+  - Sohbet bir **durum** anlatsın: gerçek bir olay (hisse neden uçtu, haber/sektör), karakterlerin kişisel bağı (Rıza'nın maaşı, kaçırdığı fırsat,
+    Cemil'in önceden uyarmış olması) ve sonunda beklenmedik bir dönüş. Mesajlar birbirine cevap versin, kopuk replikler olmasın.
+  - Kanca (ilk mesaj): ilk 3 saniyede merak uyandıran net bir rakam/çelişki; kapanış ipucu vermesin, soruyu açık bıraksın.
+  - Konuşma dilinde yaz, kısa cümleler; "gerçekten de", "bu bağlamda" gibi yapay/kitabi dolgu yok. Sesli okunduğunda doğal olmayan satırı at.
+  - Her mesaj ya yeni bilgi ya yeni duygu/gerilim getirsin; sadece bir öncekini tekrar eden mesaj yazma. Esprinin hedefi tek kişi olsun (çoğunlukla Rıza), alay edilen kişiyi hep aynı yapma.
+  - Rakam inandırıcı olsun; hisse hakkında yalnızca bulduğun gerçek bilgiyi kullan, uydurma.
+- İroni kalıpları (her seferinde farklısını seç, zamanla yenilerini üret): Rıza tam yükselişten önce satmıştır; Rıza pişmanlıktan hesap makinesiyle kaybını hesaplar;
   Rıza alınca hisse düşer; annesi/kuzeni almıştır; haberi geç duymuştur; Cemil "tebrikler 👏" diye dalga geçer.
   Ek kurgu fikirleri: Rıza "garanti" diye başka hisse almıştır ve düşmüştür; Rıza hisseyi yanlış yazıp başka şirket almıştır;
   Rıza "yüzde yetmiş mi, yüzde yedi mi?" diye karıştırır; Rıza sabah uyuyakalmıştır; Rıza'nın babası "borsa kumar" demiştir;
@@ -76,7 +92,7 @@ Her video aynı formattadır: Cemil ile Rıza'nın sesli mesajlaşması. Ton **i
  "msgs":[
   {"side":"L","audio":"01.mp3","text":"...","say":"...","time":"13:02"},
   {"side":"R","audio":"02.mp3","text":"...","say":"...","time":"13:02"},
-  {"side":"L","audio":"03.mp3","text":"...","say":"...","time":"13:03","card":{"ticker":"LSCC","pct":39,"from":10000}}
+  {"side":"L","audio":"03.mp3","text":"...","say":"...","time":"13:03","card":{"ticker":"LSCC","pct":39,"from":30000}}
  ]}
 ```
 `side`: L = Cemil, R = Rıza. `time` saatleri slot saatine yakın olsun.
@@ -93,7 +109,7 @@ Bir üretim başarısızsa o satırı bir kez yeniden üret; yine olmazsa dur ve
 Çıktı `OK ... ['video', 'audio']` ile bitmeli. Ayrıca `ffprobe` ile ses akışı olduğunu doğrula. Yoksa paylaşma.
 
 ## 5. Yayınla
-1. Videoyu repoya ekle, `log.json`'a `{"date":"...","slot":"...","ticker":"...","pct":...,"donem":"gün/hafta/ay","senaryo":"..."}` ekle, commit + push (main).
+1. Videoyu repoya ekle, `log.json`'a `{"date":"...","slot":"...","ticker":"...","pct":...,"donem":"gün/hafta/ay","tutar":30000,"sesler":["voice_id1","voice_id2"],"senaryo":"..."}` ekle, commit + push (main).
    Videoların 20'den fazlası varsa en eskilerini `git rm` ile sil.
 2. Adres (jsDelivr, doğru video/mp4 türüyle sunar): `https://cdn.jsdelivr.net/gh/osmanxxe/nasdaqmete-video@main/videos/DOSYA.mp4`
    `curl -sI` ile `HTTP/2 200` ve `content-type: video/mp4` döndüğünü doğrula (push sonrası gecikebilir; 5 kez 30 sn arayla dene).
@@ -101,10 +117,10 @@ Bir üretim başarısızsa o satırı bir kez yeniden üret; yine olmazsa dur ve
 3. Buffer `create_post` Instagram: `schedulingType: automatic`, `mode: customScheduled`, `dueAt` slotun IG saati,
    `assets: [{"video":{"url":ADRES}}]`, `metadata.instagram: {"type":"reel","shouldShareToFeed":true}`.
    `text` = **uzun açıklama** (1200–1800 karakter): güçlü ilk cümle (kanca) → hissenin ne iş yaptığı → neden ve ne kadar
-   yükseldiği (gerçek verilerle) → 10.000 TL örneği (yaklaşık, kur farkı hariç) → risk notu → "Her gün en çok yükselen hisseler için
+   yükseldiği (gerçek verilerle) → seçtiğin tutar örneği (yaklaşık, kur farkı hariç) → risk notu → "Her gün en çok yükselen hisseler için
    takip et, kanal linki biyoda 🔔" → 8–12 etiket (#borsa #nasdaq #hisse #TICKER #yatırım #amerikanborsası ...). Yatırım tavsiyesi değildir notu.
 4. Buffer `create_post` YouTube: `dueAt` slotun YT saati, aynı video, `metadata.youtube: {"type":"short","title":BAŞLIK,"categoryId":"25","madeForKids":false}`.
-   Başlık ≤ 90 karakter, ör. "LSCC Nasdaq'ta 1 haftada %39 yükseldi 😳 10.000 TL ne olurdu? #shorts".
+   Başlık ≤ 90 karakter, ör. "LSCC Nasdaq'ta 1 haftada %39 yükseldi 😳 Yatırsaydın ne olurdu? #shorts".
    `text` = 3–5 satırlık kısa açıklama + 3–5 etiket.
 5. Her iki gönderinin `status`'unun `scheduled` olduğunu kontrol et.
 
