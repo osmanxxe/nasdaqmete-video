@@ -58,7 +58,7 @@ Her video aynı formattadır: Cemil ile Rıza'nın sesli mesajlaşması. Ton **i
   **N her videoda farklı olsun, hep 10.000 deme:** 15.000, 20.000, 30.000, 50.000, 75.000, 100.000, 250.000 gibi değişen yuvarlak tutarlar;
   `log.json`'daki son 4 videoda kullanılan tutarı tekrar etme ve `tutar` olarak kaydet. Karttaki `from` = N.
   X = N × (1 + yüzde/100), yuvarla, Türkçe binlik ayırıcıyla yaz (ör. 30.000 TL → %39 → 41.700 TL).
-- Son mesaj takip çağrısına bağlansın (ör. "Çünkü sayfayı takip etmiyorsun 😂", "Takip ediyorum artık!").
+- **Son mesaj = doğrudan izleyiciye takip çağrısı** ("takip ettim bile" gibi karakterin kendi eylemi DEĞİL). Karakter kameraya/izleyiciye döner: işlemleri kaçırmamak için **biyodaki linkten kanala gelin ve sayfayı takip edin**. Sözü her videoda biraz değiştir ama bu üç öğe hep olsun (işlemleri kaçırma, biyodan kanala gel, sayfayı takip et). Ör: "[crying] Siz yapmayın! İşlemleri kaçırmamak için biyodan kanala gelin, sayfayı takip edin!" Süre ≤ ~6,5 sn.
 - Hisseye kod ile hitap et ("LSCC hissesi"); şirket adını sadece Tesla gibi çok bilinenlerde kullan.
 - **HER VİDEODA FARKLI SOHBET.** `log.json`'daki son kayıtların `senaryo` alanına bak; aynı espriyi/kurguyu tekrar etme,
   her seferinde yeni bir durum yaz. Bitince kullandığın kurguyu 3–5 kelimeyle `log.json`'a `senaryo` olarak kaydet.
