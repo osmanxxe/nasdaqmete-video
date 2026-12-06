@@ -32,6 +32,10 @@ bu çalışmayı atla ve "zaten planlı" diye raporla.
   - `ogle` çalışması ABD piyasası kapalıyken olur → liste son seansın kapanış yükselenleridir ("dün" de).
   - `aksam` çalışması seans içidir → liste canlıdır ("bugün şu an" de).
 - Hafta sonu: haftanın en çok yükselenlerini web aramasıyla bul (ör. "top gaining stocks this week"), haftalık yüzdeyi kullan.
+- **ŞART: Hisse en az %70 yükselmiş olmalı.** Önce günlük yükselişe bak (`day_gainers`, gerekirse `small_cap_gainers` ve
+  `aggressive_small_caps` screener'ları, `count=100`, yüzdeye göre sırala). Günlükte %70+ yoksa haftalık, o da yoksa aylık
+  %70+ yükselen hisseyi web aramasıyla bul ve videoda/metinde dönemi açıkça söyle ("bu hafta %85", "son 1 ayda %120").
+  %70+ hisse hiç bulunamazsa hiçbir şey paylaşma ve bunu raporla.
 - Kurallar: listedeki gerçek yükselenlerden seç; Nvidia/Apple gibi dev şirketleri (piyasa değeri > 200 milyar $) ve 1 $ altı hisseleri atla.
   `log.json`'daki son 6 kayıtta olan hisseyi tekrar seçme. Aynı gün öğlen ve akşam farklı hisse olsun.
 - Seçtiğin hisse için neden yükseldiğini web aramasıyla bul (1–2 arama). Bulamazsan "belirgin bir haber yokken" de, uydurma.
@@ -43,9 +47,17 @@ Her video aynı formattadır: Cemil ile Rıza'nın sesli mesajlaşması. Ton **i
   X = 10000 × (1 + yüzde/100), yuvarla, Türkçe binlik ayırıcıyla yaz (13.900).
 - Son mesaj takip çağrısına bağlansın (ör. "Çünkü sayfayı takip etmiyorsun 😂", "Takip ediyorum artık!").
 - Hisseye kod ile hitap et ("LSCC hissesi"); şirket adını sadece Tesla gibi çok bilinenlerde kullan.
+- **HER VİDEODA FARKLI SOHBET.** `log.json`'daki son kayıtların `senaryo` alanına bak; aynı espriyi/kurguyu tekrar etme,
+  her seferinde yeni bir durum yaz. Bitince kullandığın kurguyu 3–5 kelimeyle `log.json`'a `senaryo` olarak kaydet.
 - İroni kalıpları (her seferinde farklısını seç, zamanla yenilerini üret): Rıza tam yükselişten önce satmıştır; Rıza "iki ekmek alırdık" der;
   Rıza alınca hisse düşer; annesi/kuzeni almıştır; haberi geç duymuştur; Cemil "tebrikler 👏" diye dalga geçer.
-  Viral ifadeler serpiştir: "abi bu ne ya", "sessiz sedasız", "kimse konuşmuyor ama", "ben zaten demiştim", "bu hafta kaçıran ağlıyor".
+  Ek kurgu fikirleri: Rıza "garanti" diye başka hisse almıştır ve düşmüştür; Rıza hisseyi yanlış yazıp başka şirket almıştır;
+  Rıza "yüzde yetmiş mi, yüzde yedi mi?" diye karıştırır; Rıza sabah uyuyakalmıştır; Rıza'nın babası "borsa kumar" demiştir;
+  Cemil ekran görüntüsü atar, Rıza inanmaz; Rıza "ben uzun vadeciyim" der ama 1 saat sonra satmıştır.
+  Viral ifadeler serpiştir (her videoda 2–3 tane, farklılarını seç): "abi bu ne ya", "sessiz sedasız", "kimse konuşmuyor ama",
+  "ben zaten demiştim", "bu hafta kaçıran ağlıyor", "gözlerime inanamadım", "bu bir şaka mı", "tarih yazıldı", "yok artık",
+  "kafayı yiyeceğim", "ekran görüntüsü aldım", "kimseye söyleme", "bunu kimse konuşmuyor", "sona kadar izle", "efsane",
+  "uçtu gitti", "roket gibi", "trene binemedik", "kaçan balık büyük olur".
 - `text` (ekranda görünen) rakamları sayıyla, emoji ile; `say` (seslendirilen) rakamları yazıyla
   ("yüzde otuz dokuz", "on üç bin dokuz yüz lira") ve gerekirse ses etiketleri ([excited], [laughs], [annoyed], [shocked], [whispers]).
 - Kanca başlığı (`hook`): 2 satır, büyük harf vurgulu, merak uyandıran (ör. "HABER YOK, AÇIKLAMA YOK...\\nhisse UÇTU 🤡").
@@ -75,7 +87,7 @@ Bir üretim başarısızsa o satırı bir kez yeniden üret; yine olmazsa dur ve
 Çıktı `OK ... ['video', 'audio']` ile bitmeli. Ayrıca `ffprobe` ile ses akışı olduğunu doğrula. Yoksa paylaşma.
 
 ## 5. Yayınla
-1. Videoyu repoya ekle, `log.json`'a `{"date":"...","slot":"...","ticker":"...","pct":...}` ekle, commit + push (main).
+1. Videoyu repoya ekle, `log.json`'a `{"date":"...","slot":"...","ticker":"...","pct":...,"donem":"gün/hafta/ay","senaryo":"..."}` ekle, commit + push (main).
    Videoların 20'den fazlası varsa en eskilerini `git rm` ile sil.
 2. Adres (jsDelivr, doğru video/mp4 türüyle sunar): `https://cdn.jsdelivr.net/gh/osmanxxe/nasdaqmete-video@main/videos/DOSYA.mp4`
    `curl -sI` ile `HTTP/2 200` ve `content-type: video/mp4` döndüğünü doğrula (push sonrası gecikebilir; 5 kez 30 sn arayla dene).
