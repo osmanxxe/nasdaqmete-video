@@ -42,11 +42,11 @@ bu çalışmayı atla ve "zaten planlı" diye raporla.
   - `ogle` çalışması ABD piyasası kapalıyken olur → liste son seansın kapanış yükselenleridir ("dün" de).
   - `aksam` çalışması seans içidir → liste canlıdır ("bugün şu an" de).
 - Hafta sonu: haftanın en çok yükselenlerini web aramasıyla bul (ör. "top gaining stocks this week"), haftalık yüzdeyi kullan.
-- **ŞART: Hisse en az %70 yükselmiş olmalı.**
+- **Öncelik: en az %70 yükselmiş hisse. %70+ yoksa ASLA atlama: listedeki EN ÇOK yükselen uygun hisseyi seç ve paylaş.** (Her slot mutlaka paylaşılır.)
   - **Hafta içi (Pzt–Cuma): SADECE gün içi/günlük yükselenler.** `day_gainers`, `small_cap_gainers`, `aggressive_small_caps`
     screener'larına bak (`count=100`, `regularMarketChangePercent`'e göre sırala). %70+ bulmak için küçük şirketler ve 1 $ altı
-    hisseler de olabilir (en az 0,10 $). Haftalık/aylık yükselişe geçme. Hiç %70+ günlük yükselen yoksa paylaşma ve raporla.
-  - **Hafta sonu (Cmt–Paz): haftanın en çok yükselenleri** (web araması), haftalık yüzdesi %70+ olanlardan seç; videoda "bu hafta" de.
+    hisseler de olabilir (en az 0,10 $). Haftalık/aylık yükselişe geçme. Hiç %70+ günlük yükselen yoksa en yüksek günlük yükseleni seç (yine paylaş), raporda yüzdeyi yaz.
+  - **Hafta sonu (Cmt–Paz): haftanın en çok yükselenleri** (web araması), haftalık yüzdesi %70+ olanlardan seç, yoksa en çok yükseleni seç; videoda "bu hafta" de.
 - Kurallar: listedeki gerçek yükselenlerden seç; Nvidia/Apple gibi dev şirketleri (piyasa değeri > 200 milyar $) atla.
   `log.json`'daki son 6 kayıtta olan hisseyi tekrar seçme. Aynı gün öğlen ve akşam farklı hisse olsun.
 - Seçtiğin hisse için neden yükseldiğini web aramasıyla bul (1–2 arama). Bulamazsan "belirgin bir haber yokken" de, uydurma.
