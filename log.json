@@ -36,5 +36,23 @@
    "TA7RCSTD5b2z14h1TDTX"
   ],
   "senaryo": "Kalp cihazı, haber yok, geçen hafta satmış"
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "aksam",
+  "ticker": "MOD",
+  "pct": 37,
+  "donem": "gün",
+  "tutar": 50000,
+  "isimler": [
+   "Barış",
+   "Volkan"
+  ],
+  "sesler": [
+   "z2ObNnp0E5ZGeTlSXkX0",
+   "Q5n6GDIjpN0pLOlycRFT"
+  ],
+  "senaryo": "Samsung devralma söylentisi, soğutma şirketi, Rıza almamış",
+  "ek_metin": "videoya+IG eklendi (test)"
  }
 ]
