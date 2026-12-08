@@ -54,5 +54,23 @@
   ],
   "senaryo": "Samsung devralma söylentisi, soğutma şirketi, Rıza almamış",
   "ek_metin": "videoya+IG eklendi (test)"
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "ogle",
+  "ticker": "AGXI",
+  "pct": 481,
+  "donem": "gün",
+  "tutar": 30000,
+  "isimler": [
+   "Oğuz",
+   "Cenk"
+  ],
+  "sesler": [
+   "ewgzwVywwo2pwiucAGxW",
+   "djCrLiIhRk9t9j1Zxmy4"
+  ],
+  "senaryo": "Pil geri dönüşümcüsü, yeni listeleme, az işlem",
+  "ek_metin": "eklenmedi (7 Aralık öğle reel 417 izlenme < 5000)"
  }
 ]
