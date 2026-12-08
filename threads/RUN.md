@@ -1,0 +1,49 @@
+# nasdaqmete Threads akışı (her slotta bir gönderi)
+
+Kısa çalış: ara açıklama yazma, rapor ≤5 satır, en fazla 1 web araması. Bir adım başarısız olursa görev metnindeki
+"önce kendin çöz" kuralı geçerli. Soru sorma. `onurbey-2` reposuna ASLA dokunma.
+
+## Slotlar (Europe/Istanbul) ve format
+Görev metni `SLOT=13|15|18|2130` der. Gönderi saati = slot saati (13:00, 15:00, 18:00, 21:30); görev ~25 dk önce çalışır.
+- 13 → FORMAT B (tutar), 15 → FORMAT A (haber), 18 → FORMAT B, 2130 → FORMAT A.
+- Buffer org `6b1494829a5817de0a00fe97`, Threads kanalı `6b17ce4f5ead0a865d5663c8`.
+
+## 0. Çift paylaşım kontrolü
+Buffer `list_posts` (channelIds=[Threads kanalı], status scheduled+sent): slot saatinin ±15 dk içinde zaten gönderi varsa atla, "zaten planlı" de.
+
+## 1. Hisse seç (en az %50)
+`python3 threads/pick.py --min 50 --dislari <bugünkü threads log kayıtlarındaki tickerlar>`
+- Liste boşsa: paylaşma, "bugün %50+ yükselen yok" diye raporla (arama YAPMA, sorun değil).
+- Hafta sonu veya liste boşken haftalık yükselenler için kart `--hafta` ile üretilir; yalnızca haftalık %50+ olanları kullan (web araması: "top gaining stocks this week").
+- Aynı gün aynı ticker'ı tekrar etme; aday azsa aynı hisse FARKLI formatta kullanılabilir. `threads/log.json`'daki son 8 kayıtta
+  geçen ticker'ı (başka güne ait) tekrar seçme, sadece başka aday yoksa serbest.
+- Büyük şirketler (pick.py zaten eler) ve 0,10 $ altı hisseler yok.
+- Neden yükseldiğini 1 web aramasıyla bul. Bulamazsan "belirgin bir haber yokken" de, uydurma. Yeni halka arz / SPAC / çok düşük hacimli ise
+  metne tek cümle risk notu ekle ("yeni halka açık, hacmi düşük, sert dalgalanır").
+
+## 2. Görsel (gerçek veriden)
+- FORMAT A: `python3 threads/tcard.py TICKER threads/img/TARIH-SLOT-TICKER.png`
+- FORMAT B: aynı komut + `--tutar TUTAR` (TUTAR rastgele: 100000, 150000, 200000, 300000, 400000, 500000; asla 100.000'in altı; son 4 kayıttaki tutarı tekrar etme).
+- Çıktının son satırı `OK TICKER PCT PRICE TARIH ETIKET SON_TL=... AD`. Yüzde, etiket (Bugün/Dün/gün adı/Bu hafta) ve SON_TL'yi metinde AYNEN bu satırdan kullan.
+- Gerçek olmayan portföy/hesap bakiyesi/kâr ekran görüntüsü ÜRETME. Sadece bu kart.
+
+## 3. Metin (Türkçe, kısa, vurucu; sohbet tonu; emoji az)
+Thread'in 1. parçası (görselli) ve 2. parçası:
+- FORMAT A: `ETIKET TICKER hissesi %PCT yükseldi. <neden, 1 cümle>. Kanalda her gün bu tarz hareketleri konuşuyoruz. 🚀`
+  Örn. 2. satır: risk notu gerekiyorsa. Sonda: `Yatırım tavsiyesi değildir.`
+  "Kanalda paylaşmıştık / girenler değerlendirdi" gibi ifadeleri ASLA yazma (doğrulanamaz).
+- FORMAT B: `ETIKET TICKER %PCT yükseldi. Bir önceki kapanışta TUTAR TL'lik alsaydın, SON_TL TL'n olurdu 😳\n(yaklaşık hesap, kur farkı hariç, yatırım tavsiyesi değildir)`; ardından 1 cümle neden.
+  Sayılar Türkçe: 100.000 TL, 580.900 TL.
+- 2. parça HER ZAMAN: `Kanal link bioda :))`
+- Viral ton: "kimse konuşmuyor", "tek günde", "bunu kaçıran ağlıyor" gibi ifadelerden her seferinde farklı birini serpiştir; aynı kalıbı üst üste tekrarlama.
+
+## 4. Yayınla
+1. PNG'yi `threads/img/` altına koy, `threads/log.json`'a `{"date","slot","format","ticker","pct","tutar"}` ekle, commit + push (main). `threads/img`'de 40'tan fazla PNG varsa en eskileri `git rm`.
+2. Adres: `https://cdn.jsdelivr.net/gh/osmanxxe/nasdaqmete-video@main/threads/img/DOSYA.png` — `curl -sI` ile `HTTP/2 200` ve `content-type: image/png` doğrula (5 kez 30 sn arayla dene).
+3. Buffer `create_post`: channelId Threads, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` slot saati (+03:00),
+   `text` = 1. parça metni, `assets: [{"image":{"url":ADRES,"metadata":{"altText":"TICKER hissesi grafiği"}}}]`,
+   `metadata.threads: {"type":"post","thread":[{"text":<1. parça>,"assets":[{"image":{"url":ADRES,"metadata":{"altText":"TICKER hissesi grafiği"}}}]},{"text":"Kanal link bioda :))"}]}`.
+4. `get_post` ile `status: scheduled` olduğunu doğrula.
+
+## 5. Rapor
+Hisse, yüzde, format, tutar, saat. Hata varsa ne olduğu, ne denendiği ve neyin paylaşılmadığı.
