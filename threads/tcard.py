@@ -38,7 +38,7 @@ if a.hafta:
 price = m.get("regularMarketPrice") or series[-1]
 pct = (price / prev_close - 1) * 100
 ny_today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=off)).date()
-if a.hafta: a.etiket = "Bu hafta"
+if a.hafta: a.etiket = "Son 5 gün"
 elif a.etiket == "auto":
     gun = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
     a.etiket = "Bugün" if last == ny_today else ("Dün" if (ny_today - last).days == 1 else gun[last.weekday()])
@@ -77,13 +77,14 @@ if len(pts) > 1: dr.line(pts, fill=G, width=6, joint="curve")
 dr.ellipse([pts[-1][0] - 10, pts[-1][1] - 10, pts[-1][0] + 10, pts[-1][1] + 10], fill=G)
 tabs = ["1G", "1H", "1A", "3A", "1Y", "5Y"]; tx = 90
 for i, t in enumerate(tabs):
-    if i == 0: dr.rounded_rectangle([tx - 14, 968, tx + 62, 1018], 10, fill=(38, 38, 44))
-    dr.text((tx, 975), t, font=f(30, i == 0), fill=(230, 230, 230)); tx += 150
+    sec = i == (1 if a.hafta else 0)
+    if sec: dr.rounded_rectangle([tx - 14, 968, tx + 62, 1018], 10, fill=(38, 38, 44))
+    dr.text((tx, 975), t, font=f(30, sec), fill=(230, 230, 230)); tx += 150
 
 if a.tutar:
     son = round(a.tutar * (1 + pct / 100), -2)
     dr.rounded_rectangle([90, 1060, W - 90, 1240], 28, fill=(20, 40, 28), outline=G, width=3)
-    dr.text((130, 1085), f"Önceki kapanışta {tr(a.tutar, 0)} TL alsaydın", font=f(34, False), fill=(220, 230, 225))
+    dr.text((130, 1085), f"{'5 işlem günü önce' if a.hafta else 'Önceki kapanışta'} {tr(a.tutar, 0)} TL alsaydın", font=f(34, False), fill=(220, 230, 225))
     dr.text((130, 1145), f"→ {tr(son, 0)} TL", font=f(72), fill=G)
 else:
     dr.text((90, 1090), f"{a.etiket} {T} %{tr(pct, 0)} yükseldi", font=f(40), fill=(255, 255, 255))

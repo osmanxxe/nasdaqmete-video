@@ -14,5 +14,13 @@
   "ticker": "AGXI",
   "pct": 481,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "18",
+  "format": "B",
+  "ticker": "ASPI",
+  "pct": 58,
+  "tutar": 200000
  }
 ]
