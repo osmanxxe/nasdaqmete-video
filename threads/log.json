@@ -22,5 +22,13 @@
   "ticker": "ASPI",
   "pct": 58,
   "tutar": 200000
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "LANV",
+  "pct": 50,
+  "tutar": 0
  }
 ]
