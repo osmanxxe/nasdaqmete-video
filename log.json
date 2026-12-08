@@ -72,5 +72,23 @@
   ],
   "senaryo": "Pil geri dönüşümcüsü, yeni listeleme, az işlem",
   "ek_metin": "eklenmedi (7 Aralık öğle reel 417 izlenme < 5000)"
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "aksam",
+  "ticker": "AUID",
+  "pct": 157,
+  "donem": "gün",
+  "tutar": 15000,
+  "isimler": [
+   "Serkan",
+   "Yiğit"
+  ],
+  "sesler": [
+   "tILIOdKERNNbBHVEXk7I",
+   "lxZLq5dcyw12UangGJgN"
+  ],
+  "senaryo": "Yüzle imza ürünü, dün düşüşte satmış",
+  "ek_metin": "eklenmedi (7 Aralık akşam reel 269 izlenme < 5000)"
  }
 ]
