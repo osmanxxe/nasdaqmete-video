@@ -117,22 +117,24 @@ def music(total):
             r = roots[(k // 8) % 4]; Lb = min(int(beat * 8 * SR), n - s); tb = np.arange(Lb) / SR
             out[s:s + Lb] += 0.20 * np.sin(2 * np.pi * hz(r - 24) * tb) * np.exp(-tb * 0.6)
     t = np.arange(n) / SR
-    out *= np.minimum(1, t / 0.3) * np.minimum(1, (total - t) / 0.8)
+    out *= np.minimum(1, t / 0.02) * np.minimum(1, (total - t) / 0.8)
     return out / (np.abs(out).max() + 1e-9) * 0.9
 
 # ---------------------------------------------------------------- build timeline
+TAIL = 1.0  # sondaki TAKİP ET ekranı
+
 def build(spec, base):
     TYPE, GAP = 0.42, 0.10
-    t = 1.1  # hook read time before first message
+    t = 0.0  # ilk mesaj ve ses 0. saniyede başlar (izleyici kaçmasın)
     events = []
     for m in spec["msgs"]:
         a = decode(os.path.join(base, m["audio"]))
-        ev = dict(m); ev["t_type"] = t; ev["t_show"] = t + TYPE; ev["audio"] = a
+        ev = dict(m); ev["t_type"] = t; ev["t_show"] = t + (TYPE if events else 0.0); ev["audio"] = a
         ev["dur"] = len(a) / SR
         if m.get("card"): ev["t_card"] = ev["t_show"] + ev["dur"] * 0.55
         t = ev["t_show"] + ev["dur"] + GAP
         events.append(ev)
-    total = t + 2.0
+    total = t + TAIL
     return events, total
 
 # ---------------------------------------------------------------- drawing
@@ -158,7 +160,7 @@ def bubble_img(ev, side, now):
         d.rounded_rectangle([0, 0, w, h], 34, fill=BUB_L)
         d.rounded_rectangle([18, 18, w - 18, h - 70], 26, fill=(14, 26, 22))
         draw_rich(im, (48, 40), f"{c['ticker']} 📈", F_CARD, (255, 255, 255))
-        d.text((w - 48, 52), "BU HAFTA", font=F_CARDS, fill=(150, 170, 160), anchor="ra")
+        d.text((w - 48, 52), c.get("period", "BUGÜN"), font=F_CARDS, fill=(150, 170, 160), anchor="ra")
         p = ease_out((now - ev["t_card"]) / 0.9)
         d.text((48, 120), f"+%{c['pct'] * p:.0f}", font=F_BIG, fill=(37, 211, 102))
         fr_v = c["from"]; to_v = c["from"] * (1 + c["pct"] / 100)
@@ -205,9 +207,9 @@ def draw_frame(spec, events, total, now, WALL, STATIC):
     y = 1700
     placed = []
     for ev, side, im, t0 in reversed(items):
-        p = back_out((now - t0) / 0.28)
+        p = back_out((now - t0) / 0.28) if t0 > 0 else 1.0
         h = im.height + 22
-        y -= h * min(1, ease_out((now - t0) / 0.2) + 0.0001)
+        y -= h * (min(1, ease_out((now - t0) / 0.2) + 0.0001) if t0 > 0 else 1)
         placed.append((ev, side, im, y, p))
     for ev, side, im, yy, p in placed:
         if yy + im.height < 380: continue
@@ -220,19 +222,23 @@ def draw_frame(spec, events, total, now, WALL, STATIC):
     # header status
     typing_now = any(e["t_type"] <= now < e["t_show"] and e["side"] == "L" for e in events)
     d.text((250, 158), "yazıyor..." if typing_now else "çevrimiçi", font=F_SUBN, fill=(0, 200, 120) if typing_now else (140, 150, 156))
-    # hook banner
-    hp = ease_out((now - 0.1) / 0.35)
-    hook = spec["hook"]
-    lines = hook.split("\n"); hy = 250 - (1 - hp) * 60
+    # hook banner: ilk mesaj boyunca ortada ve büyük, sonra yukarı kayar
+    intro_end = events[1]["t_type"] if len(events) > 1 else 2.0
+    mv = ease_out((now - intro_end) / 0.3)
+    lines = spec["hook"].split("\n"); hy = 620 + (250 - 620) * mv
     for i, l in enumerate(lines):
         tw = text_w(l, F_HOOK); x = (W - tw) / 2
-        hl = spec.get("hook_hl")
-        if hl and hl in l and i == 0:
-            pass
         draw_rich(fr, (x, hy + i * 86), l, F_HOOK, (255, 255, 255) if i else (255, 214, 64), stroke=6, stroke_fill=(0, 0, 0))
+    # açık döngü: sonuç gizli, izleyici kartı beklesin
+    card = next((e["card"] for e in events if e.get("card")), None)
+    if card and now < intro_end:
+        tz = f"{card['from']:,.0f}".replace(",", ".") + " TL  →  ??? TL"
+        tw = F_CARD.getlength(tz); yy = hy + len(lines) * 86 + 90
+        d.rounded_rectangle([(W - tw) / 2 - 40, yy - 62, (W + tw) / 2 + 40, yy + 62], 40, fill=(14, 26, 22), outline=(37, 211, 102), width=4)
+        d.text((W / 2, yy), tz, font=F_CARD, fill=(255, 214, 64), anchor="mm")
     # CTA
-    if now > total - 2.0:
-        cp = back_out((now - (total - 2.0)) / 0.35); s = (1 + 0.04 * math.sin(now * 9)) * (0.5 + 0.5 * cp)
+    if now > total - TAIL:
+        cp = back_out((now - (total - TAIL)) / 0.35); s = (1 + 0.04 * math.sin(now * 9)) * (0.5 + 0.5 * cp)
         fr.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(150 * min(1, cp)))))
         bw, bh = int(640 * s), int(130 * s)
         cta = Image.new("RGBA", (bw + 10, bh + 10), (0, 0, 0, 0)); cd = ImageDraw.Draw(cta)
@@ -304,7 +310,7 @@ def render(spec_path, out):
         if ev["side"] == "L":
             for j in range(4): put(sfx, click(), ev["t_type"] + 0.08 * j, 1.0)
         if ev.get("card"): put(sfx, chaching(), ev["t_card"], 0.7)
-    put(sfx, tone(1318, 0.5, 7, 0.3), total - 2.0, 0.7); put(sfx, tone(1760, 0.4, 7, 0.3), total - 1.9, 0.7)
+    put(sfx, tone(1318, 0.5, 7, 0.3), total - TAIL, 0.7); put(sfx, tone(1760, 0.4, 7, 0.3), total - TAIL + 0.1, 0.7)
     mus = music(total); hop = 1024
     env = np.array([np.sqrt(np.mean(voice[i:i + hop] ** 2)) for i in range(0, N, hop)])
     act = np.convolve((env > 0.01).astype(np.float32), np.ones(10) / 10, mode="same")

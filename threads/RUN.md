@@ -37,6 +37,14 @@ Thread'in 1. parçası (görselli) ve 2. parçası:
 - 2. parça HER ZAMAN: `Kanal link bioda :))`
 - Viral ton: "kimse konuşmuyor", "tek günde", "bunu kaçıran ağlıyor" gibi ifadelerden her seferinde farklı birini serpiştir; aynı kalıbı üst üste tekrarlama.
 
+## Viral kuralları (yukarıda çelişen bir şey varsa BUNLAR geçerli)
+- İlk satır tek başına kanca: ≤ 60 karakter, merak uyandırsın (ör. "Bunu bugün kaç kişi gördü? 👀"), her seferinde farklı. Veri 2. satırdan başlar.
+- 1. parça kısa olsun (en fazla 5 kısa satır, boş satırlarla). "Yatırım tavsiyesi değildir" ve gerekiyorsa risk notu kalır.
+- 1. parçanın sonunda cevap yazdıracak GERÇEK bir soru (ör. "Sen girer miydin, uzak mı dururdun?"), her seferinde farklı.
+- "Kanalda her gün bu tarz hareketleri konuşuyoruz" cümlesini 1. parçadan ÇIKAR (aşağıdaki FORMAT A şablonunda geçse de);
+  kanala çağrı yalnızca 2. parçada: `Kanal link bioda :))`
+- Konu etiketi her gönderide: `metadata.threads.topic: "Borsa"`. Metne # etiketi ekleme.
+
 ## 4. Yayınla
 1. PNG'yi `threads/img/` altına koy, `threads/log.json`'a `{"date","slot","format","ticker","pct","tutar"}` ekle, commit + push (main). `threads/img`'de 40'tan fazla PNG varsa en eskileri `git rm`.
 2. Adres: `https://cdn.jsdelivr.net/gh/osmanxxe/nasdaqmete-video@main/threads/img/DOSYA.png` — `curl -sI` ile `HTTP/2 200` ve `content-type: image/png` doğrula (5 kez 30 sn arayla dene).

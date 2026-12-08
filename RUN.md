@@ -14,6 +14,19 @@ Kullanıcıya soru sorma; bir adım başarısız olursa **hiçbir şey paylaşma
 Toplam süre **35 sn'yi asla geçmesin**. Senaryoyu baştan buna göre yaz: 5–6 mesaj, seslendirilen toplam ≤ 26 sn (mesaj başına ≤ ~70 karakter `say`).
 Sesleri indirince her mp3'ün süresini `ffprobe` ile topla; toplam > 26 sn ise paylaşma, en uzun mesajı kısaltıp yalnızca o satırı yeniden üret. Video bitince `ffprobe` ile süre ≤ 35 sn doğrula; değilse paylaşma ve raporla.
 
+## VİRAL KURALLARI (aşağıda çelişen bir şey varsa BUNLAR geçerli)
+Sebep: 6-7 Aralık reel'lerinde ortalama izlenme süresi yalnızca ~4 sn, paylaşım 0. Hedef: ilk 3 saniyede tutmak ve sonuna kadar izletmek.
+- Süre hedefi **18-24 sn** (35 sn sert sınırı aynen geçerli): 4-5 mesaj, toplam ses ≤ 19 sn.
+- İlk mesaj ≤ 40 karakter, merak/çelişki ile başlar; ses etiketi kısa olsun (uzun [sighs]/[gasps] ile açma). Ses 0. saniyede başlar.
+- "N TL → X TL" kartı en geç 3. mesajda gelsin; ondan sonra yeni bir ters köşe olsun (sonuna kadar izlesinler).
+- Son çağrı mesajı ≤ 3,5 sn (üç öğe yine olsun: işlemleri kaçırma, biyodan kanala gel, sayfayı takip et).
+- `card` içine `period` yaz: "BUGÜN", "DÜN" veya "BU HAFTA" (gerçek döneme göre).
+- Instagram açıklaması (uzun kalır): ilk satır ≤ 100 karakterlik kanca; ortada izleyiciye hisseyle ilgili GERÇEK tek bir soru
+  (ör. "Sen bu seviyeden sonra ne beklersin? Yoruma yaz"); ardından "Bunu görmesi gereken arkadaşına gönder 📩".
+- Instagram etiketi **en fazla 5**: #borsa #nasdaq #TICKER + konuyla ilgili 2 etiket (aşağıdaki "8-12 etiket" geçersiz).
+- Eşik: en az %50; %50+ yoksa en çok yükseleni paylaş. Görev metnindeki "%70" ifadeleri eskidir, geçersiz.
+- Risk notu ve "yatırım tavsiyesi değildir" kalır; uydurma bilgi, kazanç vaadi yok.
+
 ## 0. Hazırlık
 - Repo: `osmanxxe/nasdaqmete-video` (yalnızca bu repo; `onurbey-2`'ye ASLA dokunma).
 - Slot: görev metni `SLOT=ogle` veya `SLOT=aksam` der.
