@@ -1,4 +1,23 @@
 [
- {"tarih":"2026-12-08","saat":"18:14","konu":"işe 5 alarm, seansa 0 alarm","ses":"Cavit","post":"6b181ed1f4c89940b4bca30f"},
- {"tarih":"2026-12-09","saat":"12:15","konu":"mum grafiği / doğum günü mumu, annem","ses":"Fatih","post":"6b181edbdd9ffa6c7b3938dd"}
+ {
+  "tarih": "2026-12-08",
+  "saat": "18:14",
+  "konu": "işe 5 alarm, seansa 0 alarm",
+  "ses": "Cavit",
+  "post": "6b181ed1f4c89940b4bca30f"
+ },
+ {
+  "tarih": "2026-12-09",
+  "saat": "12:15",
+  "konu": "mum grafiği / doğum günü mumu, annem",
+  "ses": "Fatih",
+  "post": "6b181edbdd9ffa6c7b3938dd"
+ },
+ {
+  "tarih": "2026-12-09",
+  "saat": "19:15",
+  "konu": "sadece fiyata bakacaktım, 3 saat sonra aynı ekran",
+  "ses": "Orcun",
+  "post": "PENDING"
+ }
 ]
