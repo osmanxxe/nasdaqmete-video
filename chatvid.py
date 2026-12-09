@@ -163,7 +163,7 @@ def bubble_img(ev, side, now):
         d.text((w - 48, 52), c.get("period", "BUGÜN"), font=F_CARDS, fill=(150, 170, 160), anchor="ra")
         p = ease_out((now - ev["t_card"]) / 0.9)
         d.text((48, 120), f"+%{c['pct'] * p:.0f}", font=F_BIG, fill=(37, 211, 102))
-        fr_v = c["from"]; to_v = c["from"] * (1 + c["pct"] / 100)
+        fr_v = c["from"]; to_v = c.get("to") or c["from"] * (1 + c["pct"] / 100)
         cur = fr_v + (to_v - fr_v) * p
         fmt = lambda v: f"{v:,.0f}".replace(",", ".") + " TL"
         d.text((48, h - 62), f"{fmt(fr_v)}  →  ", font=F_CARDS, fill=(200, 210, 205), anchor="lm")
@@ -204,7 +204,7 @@ def draw_frame(spec, events, total, now, WALL, STATIC):
                 items.append((ce, "L", bubble_img(ce, "L", now), ev["t_card"]))
         elif now >= ev["t_type"] and ev["side"] == "L":
             items.append((ev, "L", typing_img(now), ev["t_type"]))
-    y = 1700
+    y = 1500
     placed = []
     for ev, side, im, t0 in reversed(items):
         p = back_out((now - t0) / 0.28) if t0 > 0 else 1.0
@@ -227,13 +227,18 @@ def draw_frame(spec, events, total, now, WALL, STATIC):
     mv = ease_out((now - intro_end) / 0.3)
     lines = spec["hook"].split("\n"); hy = 620 + (250 - 620) * mv
     for i, l in enumerate(lines):
-        tw = text_w(l, F_HOOK); x = (W - tw) / 2
-        draw_rich(fr, (x, hy + i * 86), l, F_HOOK, (255, 255, 255) if i else (255, 214, 64), stroke=6, stroke_fill=(0, 0, 0))
+        tw = text_w(l, F_HOOK); col = (255, 255, 255) if i else (255, 214, 64)
+        layer = Image.new("RGBA", (int(tw) + 40, 130), (0, 0, 0, 0))
+        draw_rich(layer, (20, 14), l, F_HOOK, col, stroke=7, stroke_fill=(0, 0, 0))
+        k = 1 + (min(1.32, (W - 60) / layer.width) - 1) * (1 - mv)
+        if k != 1: layer = layer.resize((max(1, int(layer.width * k)), int(layer.height * k)), Image.BILINEAR)
+        fr.alpha_composite(layer, (int((W - layer.width) / 2), int(hy + i * 86 * (1 + 0.32 * (1 - mv)) - 14)))
     # açık döngü: sonuç gizli, izleyici kartı beklesin
     card = next((e["card"] for e in events if e.get("card")), None)
     if card and now < intro_end:
-        tz = f"{card['from']:,.0f}".replace(",", ".") + " TL  →  ??? TL"
-        tw = F_CARD.getlength(tz); yy = hy + len(lines) * 86 + 90
+        spin = int(card["from"] * (1.05 + 0.9 * ((now * 7.3) % 1)))
+        tz = f"{card['from']:,.0f}  →  {spin:,.0f} TL ?".replace(",", ".")
+        tw = F_CARD.getlength(tz); yy = hy + len(lines) * 112 + 110
         d.rounded_rectangle([(W - tw) / 2 - 40, yy - 62, (W + tw) / 2 + 40, yy + 62], 40, fill=(14, 26, 22), outline=(37, 211, 102), width=4)
         d.text((W / 2, yy), tz, font=F_CARD, fill=(255, 214, 64), anchor="mm")
     # CTA
@@ -253,6 +258,9 @@ def draw_frame(spec, events, total, now, WALL, STATIC):
     d.text((W / 2, 1894), spec.get("disclaimer", "Yatırım tavsiyesi değildir"), font=F_SMALL, fill=(120, 130, 136), anchor="mm")
     # camera: punch zoom + shake at card reveal
     z, sx, sy = 1.0 + 0.03 * now / total, 0, 0
+    if now < 0.7:
+        k = math.exp(-now * 6); z += 0.10 * k
+        sx, sy = 12 * k * math.sin(now * 60), 8 * k * math.cos(now * 47)
     for ev in events:
         if ev.get("card"):
             dt = now - ev["t_card"]

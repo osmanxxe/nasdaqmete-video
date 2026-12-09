@@ -27,6 +27,15 @@ Sebep: 6-7 Aralık reel'lerinde ortalama izlenme süresi yalnızca ~4 sn, payla�
 - Eşik: en az %50; %50+ yoksa en çok yükseleni paylaş. Görev metnindeki "%70" ifadeleri eskidir, geçersiz.
 - Risk notu ve "yatırım tavsiyesi değildir" kalır; uydurma bilgi, kazanç vaadi yok.
 
+## 10 ARALIK 2026 VİRAL GÜNCELLEMESİ (yukarıdaki her şeyden ve görev metninden ÖNCELİKLİ)
+Kullanıcının önceliği viral video. Ölçüm: 6-9 Aralık reel'leri ortalama 3-4 sn izlendi, paylaşım 0, görüntülenme 160-475.
+- Süre **15-20 sn**: 4-5 mesaj, toplam ses ≤ 17 sn (35 sn sınırı aynen geçerli).
+- İlk mesaj ≤ 35 karakter ve izleyiciye dokunsun ("100 binin vardı, değil mi?", "Bunu sana kim söylemedi?"). İlk seste uzun etiket yok.
+- Sonuç kartı en geç 3. mesajda. `card` içine `to` yaz: mesaj metnindeki TL sonucuyla birebir aynı sayı.
+- Kartlı mesajdan sonraki replik, arkadaşa göndertecek bir an olsun (herkesin "bu sensin" diyeceği bir pişmanlık/şaka).
+- Instagram açıklamasının ikinci satırı: "Bunu hep geç kalan arkadaşına gönder 📩" (sözünü her seferinde değiştir).
+- Görev metnindeki "2b EK METİN" testi BİTTİ (7 Aralık reel'leri 475 ve 384 izlenme, 5000 altı): metni hiçbir yere ekleme, bunun için metrik sorgulama.
+
 ## 0. Hazırlık
 - Repo: `osmanxxe/nasdaqmete-video` (yalnızca bu repo; `onurbey-2`'ye ASLA dokunma).
 - Slot: görev metni `SLOT=ogle` veya `SLOT=aksam` der.
