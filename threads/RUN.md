@@ -13,8 +13,11 @@ Buffer `list_posts` (channelIds=[Threads kanalı], status scheduled+sent): slot 
 
 ## 1. Hisse seç (en az %50)
 `python3 threads/pick.py --min 50 --dislari <bugünkü threads log kayıtlarındaki tickerlar>`
-- Liste boşsa: paylaşma, "bugün %50+ yükselen yok" diye raporla (arama YAPMA, sorun değil).
-- Hafta sonu veya liste boşken haftalık yükselenler için kart `--hafta` ile üretilir; yalnızca haftalık %50+ olanları kullan (web araması: "top gaining stocks this week").
+- Liste boşsa (13:00/15:00/18:00 slotlarında ABD borsası daha açılmadan çalışıldığı için sık olur) ASLA boş geçme:
+  `python3 threads/pick.py --min 50 --hafta --dislari <aynı dışlananlar>` ile 5 işlem günlük %50+ yükselenleri al
+  ve kartı `tcard.py ... --hafta` ile üret (etiket "Son 5 gün"). Önce son 8 kayıt kuralını uygula; o da boş kalırsa
+  tekrar serbest, yani bugün kullanılmamış en yüksek yüzdeli hisseyi seç. Gönderi YALNIZCA her iki liste de boşsa atlanır.
+- Hafta sonu da aynı: önce `pick.py --hafta`, web araması gerekmez.
 - Aynı gün aynı ticker'ı tekrar etme; aday azsa aynı hisse FARKLI formatta kullanılabilir. `threads/log.json`'daki son 8 kayıtta
   geçen ticker'ı (başka güne ait) tekrar seçme, sadece başka aday yoksa serbest.
 - Büyük şirketler (pick.py zaten eler) ve 0,10 $ altı hisseler yok.
