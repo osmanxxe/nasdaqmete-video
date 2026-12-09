@@ -30,11 +30,10 @@ Sebep: 6-7 Aralık reel'lerinde ortalama izlenme süresi yalnızca ~4 sn, payla�
 ## 0. Hazırlık
 - Repo: `osmanxxe/nasdaqmete-video` (yalnızca bu repo; `onurbey-2`'ye ASLA dokunma).
 - Slot: görev metni `SLOT=ogle` veya `SLOT=aksam` der.
-  - `ogle`  → Instagram 13:30, YouTube 15:00 (Europe/Istanbul, +03:00)
-  - `aksam` → Instagram 20:30, YouTube 22:00
+  - `ogle`  → Instagram 13:30 (Europe/Istanbul, +03:00)
+  - `aksam` → Instagram 20:30
 - Buffer org `6b1494829a5817de0a00fe97`
   - Instagram (nasdaqmete): `6b1496888541f09ecb5daea3`
-  - YouTube (Berat Yıldırım): `6b149bab8541f09ecb5e448a`
 - ElevenLabs (model `eleven_v3`, `generations_count: 1`). **Her videoda farklı erkek sesleri**: iki karakter (Cemil = bilgiç/alaycı, soldaki;
   Rıza = saf/hep geç kalan, sağdaki) de erkek. Aşağıdaki havuzdan seç; `log.json`'daki son 3 videoda kullanılan sesleri tekrar seçme,
   aynı videoda iki karakter farklı ses olsun. Seçtiğin iki `voice_id`'yi `log.json`'a `sesler` olarak yaz. Yeni ses araması/aboneliği/ücretli ek yok;
@@ -146,10 +145,7 @@ Bir üretim başarısızsa o satırı bir kez yeniden üret; yine olmazsa dur ve
    `text` = **uzun açıklama** (1200–1800 karakter): güçlü ilk cümle (kanca) → hissenin ne iş yaptığı → neden ve ne kadar
    yükseldiği (gerçek verilerle) → seçtiğin tutar örneği (yaklaşık, kur farkı hariç) → risk notu → "Her gün en çok yükselen hisseler için
    takip et, kanal linki biyoda 🔔" → 8–12 etiket (#borsa #nasdaq #hisse #TICKER #yatırım #amerikanborsası ...). Yatırım tavsiyesi değildir notu.
-4. Buffer `create_post` YouTube: `dueAt` slotun YT saati, aynı video, `metadata.youtube: {"type":"short","title":BAŞLIK,"categoryId":"25","madeForKids":false}`.
-   Başlık ≤ 90 karakter, ör. "LSCC Nasdaq'ta 1 haftada %39 yükseldi 😳 Yatırsaydın ne olurdu? #shorts".
-   `text` = 3–5 satırlık kısa açıklama + 3–5 etiket.
-5. Her iki gönderinin `status`'unun `scheduled` olduğunu kontrol et.
+4. Gönderinin `status`'unun `scheduled` olduğunu kontrol et. (YouTube paylaşımı 10 Aralık 2026'da kullanıcı isteğiyle KAPATILDI; YouTube'a hiçbir şey gönderme.)
 
 ## 6. Rapor
-Kısa özet: hisse, yüzde, video dosyası, iki gönderinin saati. Hata olduysa ne olduğunu ve hiçbir şeyin paylaşılmadığını yaz.
+Kısa özet: hisse, yüzde, video dosyası, gönderinin saati. Hata olduysa ne olduğunu ve hiçbir şeyin paylaşılmadığını yaz.
