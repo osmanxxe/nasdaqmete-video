@@ -30,5 +30,13 @@
   "ticker": "LANV",
   "pct": 50,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "MBX",
+  "pct": 52.71,
+  "tutar": 0
  }
 ]
