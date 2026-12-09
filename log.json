@@ -108,5 +108,23 @@
   ],
   "senaryo": "İtiraf, şeker sensörü, haber yok, pazartesi satmış",
   "ek_metin": "eklenmedi (7 Aralık öğle reel 449 izlenme < 5000)"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "aksam",
+  "ticker": "MBX",
+  "pct": 55,
+  "donem": "gün",
+  "tutar": 100000,
+  "isimler": [
+   "Burak",
+   "Kaan"
+  ],
+  "sesler": [
+   "7VqWGAWwo2HMrylfKrcm",
+   "Q5n6GDIjpN0pLOlycRFT"
+  ],
+  "senaryo": "Aylık obezite iğnesi, spor salonu üyeliği",
+  "ek_metin": "eklenmedi (7 Aralık akşam reel 360 izlenme < 5000)"
  }
 ]
