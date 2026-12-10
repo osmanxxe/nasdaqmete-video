@@ -36,6 +36,10 @@ Kullanıcının önceliği viral video. Ölçüm: 6-9 Aralık reel'leri ortalama
 - Instagram açıklamasının ikinci satırı: "Bunu hep geç kalan arkadaşına gönder 📩" (sözünü her seferinde değiştir).
 - Görev metnindeki "2b EK METİN" testi BİTTİ (7 Aralık reel'leri 475 ve 384 izlenme, 5000 altı): metni hiçbir yere ekleme, bunun için metrik sorgulama.
 
+## KREDİ SINIRI (4 Ocak 2027'ye kadar; aşağıdaki her uzunluk kuralından ÖNCELİKLİ)
+Bir videodaki tüm `say` metinlerinin toplamı (ses etiketleri dahil) **en fazla 230 karakter**, 4 mesaj.
+Seslendirmeden önce karakterleri say; fazlaysa kısalt. Her satır bir kez üretilir (yalnızca başarısız olan satır yeniden).
+
 ## 0. Hazırlık
 - Repo: `osmanxxe/nasdaqmete-video` (yalnızca bu repo; `onurbey-2`'ye ASLA dokunma).
 - Slot: görev metni `SLOT=ogle` veya `SLOT=aksam` der.
@@ -51,7 +55,7 @@ Kullanıcının önceliği viral video. Ölçüm: 6-9 Aralık reel'leri ortalama
   - `lxZLq5dcyw12UangGJgN` Cavit (enerjik, hızlı) · `7VqWGAWwo2HMrylfKrcm` Fatih Yıldırım (derin) · `ewgzwVywwo2pwiucAGxW` Fuat Han (samimi)
   - `tILIOdKERNNbBHVEXk7I` Hasan Yasin (sıcak) · `c9eIhSvMHBxtYhLX4oBt` Orçun Togan (sıcak) · `z2ObNnp0E5ZGeTlSXkX0` Mert Aksoy (ciddi)
   - Cemil için daha olgun/alaycı sesleri (Fatih, Fuat, Mert, Hasan), Rıza için genç/saf sesleri (Piko, Yunus, Semih, Cavit) tercih et.
-- Jeton tasarrufu: mesaj başına en fazla ~90 karakter `say`, toplam 5–6 mesaj; test amaçlı fazladan ses üretme.
+- Jeton tasarrufu: yukarıdaki KREDİ SINIRI geçerli; test amaçlı fazladan ses üretme.
 
 ## 0.5 Çift paylaşım kontrolü
 Buffer `list_posts` ile (status scheduled/sent) bu slotun Instagram saatinin ±15 dk içinde zaten bir Instagram gönderisi varsa

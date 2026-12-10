@@ -24,6 +24,7 @@ c9eIhSvMHBxtYhLX4oBt (Orcun), djCrLiIhRk9t9j1Zxmy4 (Semih, seyrek).
 Sahne başına bir üretim (2-3 sahne, kısa cümleler). Duygu etiketi kullanılabilir.
 creative_get_flow_run_status ile mp3 adresini ve kelime zamanlarını al, curl ile indir.
 Üretimi asla ikinci kez tetikleme (kredi harcar).
+KREDİ SINIRI (4 Ocak 2027'ye kadar): bir videodaki tüm ses metinlerinin toplamı (etiketler dahil) en fazla 100 karakter, 2 sahne.
 
 ## Video
 spec.json (geçici klasörde, mp3'lerle birlikte):
