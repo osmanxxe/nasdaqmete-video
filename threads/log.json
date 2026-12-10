@@ -78,5 +78,13 @@
   "ticker": "XTND",
   "pct": 67.49,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "23",
+  "format": "B",
+  "ticker": "XTND",
+  "pct": 51.91,
+  "tutar": 150000
  }
 ]
