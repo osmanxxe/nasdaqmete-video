@@ -143,5 +143,22 @@
    "djCrLiIhRk9t9j1Zxmy4"
   ],
   "senaryo": "Kurucular geri alıyor, hisse yerine krem"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "aksam",
+  "ticker": "BIOA",
+  "pct": 35,
+  "donem": "gün",
+  "tutar": 30000,
+  "isimler": [
+   "Orhan",
+   "Selim"
+  ],
+  "sesler": [
+   "z2ObNnp0E5ZGeTlSXkX0",
+   "lxZLq5dcyw12UangGJgN"
+  ],
+  "senaryo": "Haber bekleyen arkadaş, ilaç verisi"
  }
 ]
