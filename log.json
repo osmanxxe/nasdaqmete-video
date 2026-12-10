@@ -126,5 +126,22 @@
   ],
   "senaryo": "Aylık obezite iğnesi, spor salonu üyeliği",
   "ek_metin": "eklenmedi (7 Aralık akşam reel 360 izlenme < 5000)"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "ogle",
+  "ticker": "NUS",
+  "pct": 43,
+  "donem": "gün",
+  "tutar": 50000,
+  "isimler": [
+   "Hakan",
+   "Sinan"
+  ],
+  "sesler": [
+   "ewgzwVywwo2pwiucAGxW",
+   "djCrLiIhRk9t9j1Zxmy4"
+  ],
+  "senaryo": "Kurucular geri alıyor, hisse yerine krem"
  }
 ]
