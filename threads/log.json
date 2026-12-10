@@ -62,5 +62,13 @@
   "ticker": "AGXI",
   "pct": 55.25,
   "tutar": 500000
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "19",
+  "format": "A",
+  "ticker": "MOD",
+  "pct": 70.51,
+  "tutar": 0
  }
 ]
