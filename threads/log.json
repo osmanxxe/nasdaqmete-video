@@ -102,5 +102,13 @@
   "ticker": "CNEY",
   "pct": 594.62,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "18",
+  "format": "B",
+  "ticker": "XTND",
+  "pct": 61.96,
+  "tutar": 400000
  }
 ]
