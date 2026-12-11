@@ -118,5 +118,13 @@
   "ticker": "CABO",
   "pct": 147.33,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "23",
+  "format": "B",
+  "ticker": "SFIX",
+  "pct": 48.09,
+  "tutar": 300000
  }
 ]
