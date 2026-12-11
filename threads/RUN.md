@@ -20,8 +20,16 @@ Buffer `list_posts` (channelIds=[Threads kanalı], status scheduled+sent): slot 
 - Hafta sonu da aynı: önce `pick.py --hafta`, web araması gerekmez.
 - Aynı gün aynı ticker'ı tekrar etme; aday azsa aynı hisse FARKLI formatta kullanılabilir. `threads/log.json`'daki son 8 kayıtta
   geçen ticker'ı (başka güne ait) tekrar seçme, sadece başka aday yoksa serbest.
+- ATLAMA YASAK (slot boş geçmesin): %50 listeleri (gün + hafta) boşsa eşiği kademeli düşür:
+  `pick.py --min 30 [--hafta] --dislari ...`, sonra `--min 20 [--hafta]`. Yine boşsa bugün kullanılan en yüksek yüzdeli hisseyi
+  FARKLI bir açıyla (yeni haber/gün içi gelişme, farklı format) tekrar kullan. Gönderi ancak hiçbir veri alınamıyorsa atlanır.
+  %50 altı hissede metne "bugün yükseldi" ifadesini koru ama risk notu ekle; %50 altında "tek günde uçtu" gibi abartılı kancalar kullanma.
+- Çeşitlilik: log.json'da son 2 günde 2 veya daha fazla geçen ticker'ı (ör. XTND, MOD) yalnızca başka hiçbir aday yoksa seç.
+- Bu çalışmada eşik düşürüldüyse raporda yaz ("eşik %30'a indi"); arama yapma.
 - Büyük şirketler (pick.py zaten eler) ve 0,10 $ altı hisseler yok.
-- Neden yükseldiğini 1 web aramasıyla bul. Bulamazsan "belirgin bir haber yokken" de, uydurma. Yeni halka arz / SPAC / çok düşük hacimli ise
+- Neden yükseldiğini 1 web aramasıyla bul ve gerekçeyi YALNIZCA aramada gördüğün, tarihi bugüne/dünkü seansa uyan bir kaynaktan yaz;
+  tek kaynakta bulamadığın veya çelişen gerekçeyi yazma.
+  Bulamazsan "belirgin bir haber yokken" de, uydurma. Yeni halka arz / SPAC / çok düşük hacimli ise
   metne tek cümle risk notu ekle ("yeni halka açık, hacmi düşük, sert dalgalanır").
 
 ## 2. Görsel (gerçek veriden)
