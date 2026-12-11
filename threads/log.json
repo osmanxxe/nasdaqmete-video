@@ -94,5 +94,13 @@
   "ticker": "MOD",
   "pct": 70.93,
   "tutar": 200000
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "15",
+  "format": "A",
+  "ticker": "CNEY",
+  "pct": 594.62,
+  "tutar": 0
  }
 ]
