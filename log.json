@@ -160,5 +160,22 @@
    "lxZLq5dcyw12UangGJgN"
   ],
   "senaryo": "Haber bekleyen arkadaş, ilaç verisi"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "ogle",
+  "ticker": "CNEY",
+  "pct": 596,
+  "donem": "gün",
+  "tutar": 20000,
+  "isimler": [
+   "Volkan",
+   "Barış"
+  ],
+  "sesler": [
+   "tILIOdKERNNbBHVEXk7I",
+   "TA7RCSTD5b2z14h1TDTX"
+  ],
+  "senaryo": "Karbon siparişi, parayla kombi almış"
  }
 ]
