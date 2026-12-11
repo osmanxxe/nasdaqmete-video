@@ -177,5 +177,22 @@
    "TA7RCSTD5b2z14h1TDTX"
   ],
   "senaryo": "Habersiz uçuş, parayla kombi almış"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "aksam",
+  "ticker": "CABO",
+  "pct": 141,
+  "donem": "gün",
+  "tutar": 15000,
+  "isimler": [
+   "Kerem",
+   "Mert"
+  ],
+  "sesler": [
+   "7VqWGAWwo2HMrylfKrcm",
+   "Q5n6GDIjpN0pLOlycRFT"
+  ],
+  "senaryo": "Geç ödenen fatura, internetçinin faizi"
  }
 ]
