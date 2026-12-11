@@ -110,5 +110,13 @@
   "ticker": "XTND",
   "pct": 61.96,
   "tutar": 400000
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "19",
+  "format": "A",
+  "ticker": "CABO",
+  "pct": 147.33,
+  "tutar": 0
  }
 ]
