@@ -3,6 +3,9 @@
 Kısa çalış: ara açıklama yazma, rapor ≤5 satır, en fazla 1 web araması. Bir adım başarısız olursa görev metnindeki
 "önce kendin çöz" kuralı geçerli. Soru sorma. `onurbey-2` reposuna ASLA dokunma.
 
+> ÖNCELİK: Görev metnindeki "hisse seçimi en az %50" ifadesi yalnızca ilk denemedir. %50 uygun hisse vermezse
+> aşağıdaki 1. bölümdeki kademeli eşik (%30 → %20 → tekrar) GEÇERLİDİR; "%50 yok" gerekçesiyle slot atlanmaz.
+
 ## Slotlar (Europe/Istanbul) ve format
 Görev metni `SLOT=13|15|18|19|2130|23` der. Gönderi saati = slot saati (13:00, 15:00, 18:00, 19:00, 21:30, 23:00); görev ~25 dk önce çalışır.
 - 13 → FORMAT B (tutar), 15 → FORMAT A (haber), 18 → FORMAT B, 19 → FORMAT A, 2130 → FORMAT A, 23 → FORMAT B.
