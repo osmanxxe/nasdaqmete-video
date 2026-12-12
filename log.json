@@ -194,5 +194,22 @@
    "Q5n6GDIjpN0pLOlycRFT"
   ],
   "senaryo": "Geç ödenen fatura, internetçinin faizi"
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "ogle",
+  "ticker": "SFIX",
+  "pct": 52,
+  "donem": "hafta",
+  "tutar": 100000,
+  "isimler": [
+   "Tuncay",
+   "Yiğit"
+  ],
+  "sesler": [
+   "ewgzwVywwo2pwiucAGxW",
+   "djCrLiIhRk9t9j1Zxmy4"
+  ],
+  "senaryo": "Yatan yüz bin, pijamalı online stil"
  }
 ]
