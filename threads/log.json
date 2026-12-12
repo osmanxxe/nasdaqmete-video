@@ -166,5 +166,13 @@
   "ticker": "BIOA",
   "pct": 33.03,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "LX",
+  "pct": 39.55,
+  "tutar": 0
  }
 ]
