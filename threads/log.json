@@ -150,5 +150,13 @@
   "ticker": "SFIX",
   "pct": 55.06,
   "tutar": 500000
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "19",
+  "format": "A",
+  "ticker": "TRLN",
+  "pct": 46.9,
+  "tutar": 0
  }
 ]
