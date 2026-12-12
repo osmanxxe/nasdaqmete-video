@@ -43,25 +43,8 @@ Buffer `list_posts` (channelIds=[Threads kanalı], status scheduled+sent): slot 
 - Çıktının son satırı `OK TICKER PCT PRICE TARIH ETIKET SON_TL=... AD`. Yüzde, etiket (Bugün/Dün/gün adı/Bu hafta) ve SON_TL'yi metinde AYNEN bu satırdan kullan.
 - Gerçek olmayan portföy/hesap bakiyesi/kâr ekran görüntüsü ÜRETME. Sadece bu kart.
 
-## 3. Metin (Türkçe, kısa, vurucu; sohbet tonu; emoji az)
-Thread'in 1. parçası (görselli) ve 2. parçası:
-- FORMAT A: `ETIKET TICKER hissesi %PCT yükseldi. <neden, 1 cümle>. Kanalda her gün bu tarz hareketleri konuşuyoruz. 🚀`
-  Örn. 2. satır: risk notu gerekiyorsa. Sonda: `Yatırım tavsiyesi değildir.`
-  "Kanalda paylaşmıştık / girenler değerlendirdi" gibi ifadeleri ASLA yazma (doğrulanamaz).
-- FORMAT B: `ETIKET TICKER %PCT yükseldi. Bir önceki kapanışta TUTAR TL'lik alsaydın, SON_TL TL'n olurdu 😳\n(yaklaşık hesap, kur farkı hariç, yatırım tavsiyesi değildir)`; ardından 1 cümle neden.
-  Sayılar Türkçe: 100.000 TL, 580.900 TL.
-- 2. parça HER ZAMAN: `Kanal link bioda :))`
-- Viral ton: "kimse konuşmuyor", "tek günde", "bunu kaçıran ağlıyor" gibi ifadelerden her seferinde farklı birini serpiştir; aynı kalıbı üst üste tekrarlama.
-
-## Viral kuralları (yukarıda çelişen bir şey varsa BUNLAR geçerli)
-- İlk satır tek başına kanca: ≤ 60 karakter, merak uyandırsın (ör. "Bunu bugün kaç kişi gördü? 👀"), her seferinde farklı. Veri 2. satırdan başlar.
-- 1. parça kısa olsun (en fazla 5 kısa satır, boş satırlarla). "Yatırım tavsiyesi değildir" ve gerekiyorsa risk notu kalır.
-- 1. parçanın sonunda cevap yazdıracak GERÇEK bir soru (ör. "Sen girer miydin, uzak mı dururdun?"), her seferinde farklı.
-- "Kanalda her gün bu tarz hareketleri konuşuyoruz" cümlesini 1. parçadan ÇIKAR (aşağıdaki FORMAT A şablonunda geçse de);
-  kanala çağrı yalnızca 2. parçada: `Kanal link bioda :))`
-- Konu etiketi her gönderide: `metadata.threads.topic: "Borsa"`. Metne # etiketi ekleme.
-
-## HİKÂYE ANLATIMI (kullanıcı isteği, 12 Aralık 2026; aşağıdaki metin şablonlarından ve satır sınırlarından ÖNCELİKLİ)
+## 3. Metin: HİKÂYE ANLATIMI (kullanıcı isteği, 12 Aralık 2026)
+Görev metnindeki "1. parça + 2. parça" ifadesinden ÖNCELİKLİDİR: thread 2 değil 3-4 parçadır. Türkçe, sohbet tonu, emoji az.
 Izlenme düşük: her gönderi haber satırı değil, küçük bir hikâye olsun. Thread 3-4 parça, her parça 500 karakterden kısa:
 1. (görselli) Kanca: ilk satır ≤60 karakter, hisse kodu + yüzde, merak boşluğu ("ortada açıklama yok" gibi). 2-3 kısa satır sahne, sonu 👇.
 2. Gelişme: ne oldu, neden konuşuluyor (yalnızca kaynakta görülen bilgi).
@@ -70,12 +53,16 @@ Izlenme düşük: her gönderi haber satırı değil, küçük bir hikâye olsun
 Uydurma kişi, "ben aldım/kazandım", takipçi hikâyesi veya kaynakta olmayan olay YAZMA. Her gönderide farklı hikâye kalıbı.
 `metadata.threads.thread` bu parçaların tamamını içerir; `text` = 1. parça.
 
+FORMAT A: hikâye haberin/sebebin etrafında. FORMAT B: 3. parçada `Bir önceki kapanışta TUTAR TL'lik alsaydın, SON_TL TL'n olurdu (yaklaşık, kur farkı hariç)`.
+Sayılar Türkçe (100.000 TL). Konu etiketi `metadata.threads.topic: "Borsa"`, # yok. "Kanalda paylaşmıştık/girenler değerlendirdi" YAZMA.
+Sebep bulunamazsa hikâyeyi "belirgin bir haber yokken" üzerinden kur, uydurma. %50 altı veya riskli hissede risk notu ekle.
+
 ## 4. Yayınla
 1. PNG'yi `threads/img/` altına koy, `threads/log.json`'a `{"date","slot","format","ticker","pct","tutar"}` ekle, commit + push (main). `threads/img`'de 40'tan fazla PNG varsa en eskileri `git rm`.
 2. Adres: `https://cdn.jsdelivr.net/gh/osmanxxe/nasdaqmete-video@main/threads/img/DOSYA.png` — `curl -sI` ile `HTTP/2 200` ve `content-type: image/png` doğrula (5 kez 30 sn arayla dene).
 3. Buffer `create_post`: channelId Threads, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` slot saati (+03:00),
    `text` = 1. parça metni, `assets: [{"image":{"url":ADRES,"metadata":{"altText":"TICKER hissesi grafiği"}}}]`,
-   `metadata.threads: {"type":"post","thread":[{"text":<1. parça>,"assets":[{"image":{"url":ADRES,"metadata":{"altText":"TICKER hissesi grafiği"}}}]},{"text":"Kanal link bioda :))"}]}`.
+   `metadata.threads: {"type":"post","topic":"Borsa","thread":[{"text":<1. parça>,"assets":[görsel]},{"text":<2. parça>},{"text":<3. parça>},{"text":"Kanal link bioda :))"}]}`.
 4. `get_post` ile `status: scheduled` olduğunu doğrula.
 
 ## 5. Rapor
