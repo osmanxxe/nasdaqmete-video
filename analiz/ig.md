@@ -1,4 +1,5 @@
-# Instagram: aktif deney (başlangıç 2026-12-12)
-Ölçüm: ort. izlenme ~4 sn, paylaşım 0; son 4 gönderi ort. 254 izlenme (önceki 420). Teşhis: açılış.
-Durum (12-12): deneyden sonra ölçülmüş gönderi 0/4, henüz değerlendirilmedi. Başlangıç: medyan 330 izlenme, 3,8 sn.
-DENEY: sonuç kartı 2. mesajda gelsin (1. + 2. mesajın sesi toplam ≤ 5 sn). Son çağrı mesajı ≤ 2,5 sn (üç öğe kalsın).
+# Instagram: aktif deney "açılış" (başlangıç 2026-12-12)
+Teşhis: izlenme düşüyor, ort. izlenme ~4 sn, paylaşım 0 → açılış sorunu.
+- Ekran başlığı (hook) en fazla 6 kelime. İlk mesaj ≤3 sn, içinde somut rakam olsun ("hisse yükseldi" diye başlama).
+- Sonuç kartı 2. mesajda. Her mesaj ≤4 sn. Son çağrı ≤2,5 sn (üç öğe kalsın) ve başlıktan bir kelime tekrar etsin.
+- Açıklama: "arkadaşına gönder" satırı kalsın, yorum sorusu yazma (tek istek). Kanal satırı sonda kalır.

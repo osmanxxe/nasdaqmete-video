@@ -11,6 +11,7 @@ Kısa çalış, soru sorma, arama yapma, ElevenLabs kredisi harcama, hiçbir şe
    - İzlenme var, etkileşim yok ve sürekli düşüyor → tekrar/sıklık sorunu (sıklığı DEĞİŞTİRME, raporda öner).
 4. Her kanalda aynı anda TEK deney. Deneyi ancak başladıktan sonra en az 4 ölçülmüş gönderi varsa değerlendir:
    medyan izlenme veya ort. sn belirgin arttıysa kural olarak tut, yoksa kaldır ve sıradaki fikri dene.
+Yeni deney seçerken analiz/cozum.md tablosunu kullan.
 5. Yalnızca analiz/ig.md ve analiz/threads.md'yi güncelle (her biri en fazla 10 satır).
    Kullanıcının sabit kurallarını (sohbet formatı, ≤35 sn, son mesajdaki çağrı, kredi sınırı, paylaşım saatleri
    ve sayısı, hisse seçimi, risk notu, uydurmama) ve RUN.md dosyalarını DEĞİŞTİRME.
