@@ -1,5 +1,7 @@
 # nasdaqmete Threads akışı (her slotta bir gönderi)
 
+> ANALİZ: İşe başlamadan `analiz/threads.md` dosyasını oku ve aktif deneyi uygula. Sabit kurallarla (format, süre, kredi, çağrı, risk notu) çelişirse sabit kural geçerli.
+
 Kısa çalış: ara açıklama yazma, rapor ≤5 satır, en fazla 1 web araması. Bir adım başarısız olursa görev metnindeki
 "önce kendin çöz" kuralı geçerli. Soru sorma. `onurbey-2` reposuna ASLA dokunma.
 

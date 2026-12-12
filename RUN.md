@@ -1,5 +1,7 @@
 # nasdaqmete günlük video akışı
 
+> ANALİZ: İşe başlamadan `analiz/ig.md` dosyasını oku ve aktif deneyi uygula. Sabit kurallarla (format, süre, kredi, çağrı, risk notu) çelişirse sabit kural geçerli.
+
 Bu dosya zamanlanmış görevin her çalışmada uyguladığı talimattır. Her çalışma sıfırdan başlar.
 Kullanıcıya soru sorma; bir adım başarısız olursa **hiçbir şey paylaşma**, hatayı bildir ve dur.
 
