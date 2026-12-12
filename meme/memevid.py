@@ -1,200 +1,200 @@
-"""nisansekerr5 meme videolari. Kullanim: python3 memevid.py spec.json out.mp4 [--check]"""
-import sys, json, math, random, subprocess, wave, os
+"""nisansekerr5 meme videolari (sinematik tek cumle stili).
+Kullanim: python3 memevid.py spec.json out.mp4 [--check]
+spec: {"text": "...", "scene": "sahil|sehir|yagmur|yol", "sure": 8, "seed": 1, "klip": "meme/klipler/x.mp4" (opsiyonel)}
+Siyah cerceve, ortada goruntu bandi, ortada kalin beyaz/siyah kenarli tek cumle, duygusal muzik, seslendirme yok."""
+import sys, json, math, subprocess, wave, os
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, FPS, S = 1080, 1920, 30, 2
-F = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
-FONTS = {}
-def font(n):
-    if n not in FONTS: FONTS[n] = ImageFont.truetype(F, n * S)
-    return FONTS[n]
+W, H, FPS, SR = 1080, 1920, 30, 44100
+BY, BH = 440, 1040                      # goruntu bandi
+FONT = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+BW, BHH = 1188, 1144                    # zoom payi (%10)
 
-INK, WHITE, SKIN = (22, 22, 28), (255, 255, 255), (255, 205, 160)
-RED, GREEN, YEL = (235, 60, 70), (40, 205, 110), (255, 215, 60)
+def grad(stops):
+    ys = np.linspace(0, 1, BHH); p = [s[0] for s in stops]
+    col = np.stack([np.interp(ys, p, [s[1][i] for s in stops]) for i in range(3)], 1)
+    return Image.fromarray(np.repeat(col[:, None, :], BW, 1).astype(np.uint8))
 
-class C:
-    """canvas drawing in 1080x1920 coordinates, supersampled"""
-    def __init__(s, bg):
-        s.im = Image.new("RGB", (W * S, H * S), bg); s.d = ImageDraw.Draw(s.im)
-    def p(s, v): return [x * S for x in v]
-    def rect(s, box, fill, r=0, outline=None, w=0):
-        s.d.rounded_rectangle(s.p(box), r * S, fill=fill, outline=outline, width=w * S)
-    def ell(s, box, fill, outline=INK, w=8):
-        s.d.ellipse(s.p(box), fill=fill, outline=outline, width=w * S)
-    def line(s, pts, fill=INK, w=10):
-        q = [(x * S, y * S) for x, y in pts]
-        s.d.line(q, fill=fill, width=w * S, joint="curve")
-        for x, y in (q[0], q[-1]):
-            r = w * S / 2; s.d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
-    def poly(s, pts, fill):
-        s.d.polygon([(x * S, y * S) for x, y in pts], fill=fill)
-    def text(s, x, y, t, n, fill=WHITE, stroke=0, anchor="mm"):
-        s.d.text((x * S, y * S), t, font=font(n), fill=fill, anchor=anchor,
-                 stroke_width=stroke * S, stroke_fill=INK)
-    def out(s): return s.im.resize((W, H), Image.LANCZOS)
+def glow(im, x, y, r, col, a=255):
+    lay = Image.new("RGB", im.size, (0, 0, 0))
+    ImageDraw.Draw(lay).ellipse([x - r, y - r, x + r, y + r], fill=tuple(int(c * a / 255) for c in col))
+    lay = lay.filter(ImageFilter.GaussianBlur(r * .6))
+    A = np.asarray(im, np.float32); B = np.asarray(lay, np.float32)
+    return Image.fromarray((255 - (255 - A) * (255 - B) / 255).astype(np.uint8))
 
-def man(c, x, y, k, mood, t, shirt):
-    """original character: head centre (x,y), scale k"""
-    def X(v): return x + v * k
-    def Y(v): return y + v * k
-    lw = max(4, int(9 * k))
-    c.rect([X(-170), Y(130), X(170), Y(430)], shirt, r=int(90 * k), outline=INK, w=lw)
-    c.ell([X(-165), Y(-165), X(165), Y(165)], SKIN, w=lw)
-    c.line([(X(-20), Y(-160)), (X(5), Y(-225)), (X(40), Y(-195))], w=lw)
-    for sx in (-62, 62):
-        if mood == "sleep":
-            c.line([(X(sx - 32), Y(-30)), (X(sx), Y(-14)), (X(sx + 32), Y(-30))], w=lw)
-        elif mood == "cool":
-            c.rect([X(sx - 52), Y(-60), X(sx + 52), Y(8)], INK, r=int(20 * k))
-            c.line([(X(sx - 28), Y(-45)), (X(sx - 8), Y(-45))], WHITE, w=lw // 2)
-        else:
-            big = 52 if mood in ("shock", "tired", "cry") else 40
-            c.ell([X(sx - big), Y(-30 - big), X(sx + big), Y(-30 + big)], WHITE, w=lw)
-            j = random.uniform(-4, 4) if mood in ("shock", "tired") else 0
-            r = 9 if mood in ("shock", "tired") else 17
-            c.ell([X(sx - r + j), Y(-30 - r), X(sx + r + j), Y(-30 + r)], INK, w=1)
-            if mood == "tired":
-                c.line([(X(sx - 40), Y(36)), (X(sx), Y(52)), (X(sx + 40), Y(36))], (150, 90, 140), w=lw)
-    if mood == "cool":
-        c.line([(X(-12), Y(-35)), (X(12), Y(-35))], w=lw)
-    if mood in ("sleep", "tired"):
-        c.line([(X(-35), Y(85)), (X(0), Y(78)), (X(35), Y(85))], w=lw)
-    elif mood == "shock":
-        c.ell([X(-45), Y(45), X(45), Y(135)], (110, 30, 40), w=lw)
-    elif mood == "cry":
-        c.line([(X(-65), Y(105)), (X(-25), Y(70)), (X(25), Y(70)), (X(65), Y(105))], w=lw)
-        for sx in (-95, 95):
-            for i in range(3):
-                dy = (t * 320 + i * 75) % 220
-                c.ell([X(sx - 16), Y(20 + dy), X(sx + 16), Y(65 + dy)], (90, 180, 255), w=3)
-    else:
-        c.line([(X(-65), Y(65)), (X(-30), Y(100)), (X(30), Y(100)), (X(65), Y(65))], w=lw)
-
-def chart(c, box, pts, upto, col):
-    x0, y0, x1, y1 = box
-    c.rect(box, (18, 22, 34), r=36, outline=(70, 80, 110), w=4)
-    for i in range(1, 5):
-        yy = y0 + (y1 - y0) * i / 5
-        c.line([(x0 + 20, yy), (x1 - 20, yy)], (40, 46, 66), w=3)
-    n = len(pts) - 1
-    m = max(0.001, min(1, upto)) * n
-    P = lambda i, v: (x0 + 50 + (x1 - x0 - 100) * i / n, y1 - 50 - (y1 - y0 - 100) * v)
-    q = [P(i, pts[i]) for i in range(int(m) + 1)]
-    if int(m) < n:
-        f = m - int(m); i = int(m)
-        q.append(P(m, pts[i] + (pts[i + 1] - pts[i]) * f))
-    c.line(q, col, w=14)
-    x, y = q[-1]
-    c.ell([x - 20, y - 20, x + 20, y + 20], col, outline=WHITE, w=5)
-    return x, y
-
-
-LEAD, TAIL = .15, .45
-
-def head_block(c, lines):
-    c.rect([0, 0, W, 430], WHITE)
-    for i, l in enumerate(lines[:2]):
-        n = 62
-        while c.d.textlength(l, font=font(n)) > 1000 * S: n -= 2
-        c.text(540, 215 + i * 90, l, n, INK)
-
-def prop(c, p, t):
-    k = p.get("type")
-    if k == "clock":
-        c.rect([250, 480, 830, 700], INK, r=44)
-        c.text(540, 590, p["text"], 120, GREEN if p.get("good", True) else RED)
-    elif k == "panel":  # big screen: small title + big word
-        c.rect([100, 480, 980, 800], (18, 22, 34), r=40)
-        c.text(540, 560, p.get("title", ""), 52)
-        n = 130
-        while c.d.textlength(p["text"], font=font(n)) > 820 * S: n -= 4
-        c.text(540, 690, p["text"], n, GREEN if p.get("good", True) else YEL)
-    elif k == "chart":
-        chart(c, [90, 470, 990, 880], [.1, .18, .14, .3, .27, .45, .4, .6, .72, .7, .88], t / 1.8, GREEN)
-    elif k == "chat":  # list of [who, message]
-        for i, (who, msg) in enumerate(p["messages"][:3]):
-            if t >= i * .8:
-                y = 470 + i * 160
-                c.rect([90, y, 990, y + 145], (40, 48, 66), r=40)
-                c.text(135, y + 40, who, 34, YEL, anchor="lm")
-                c.text(135, y + 100, msg, 46, anchor="lm")
-
-def frame(sc, t):
-    c = C(tuple(sc.get("bg", [36, 30, 78])))
-    p = sc.get("prop", {})
-    prop(c, p, t)
-    mood = sc.get("mood", "happy")
-    bob = math.sin(t * (8 if mood == "cool" else 2.5)) * 10
-    man(c, 540, 1150 + bob, 1.25, mood, t, (80, 190, 140))
-    head_block(c, sc["head"])
-    im = c.out()
-    z, dx, dy = 1 + .015 * t, 0, 0
-    hits = sc.get("hits", [])
-    for h in hits:
-        u = t - h
-        if 0 <= u < .6:
-            z += .13 * (1 - u / .6); a = 22 * (1 - u / .6)
-            dx, dy = random.uniform(-a, a), random.uniform(-a, a)
-    body = im.crop((0, 430, W, H)); bw, bh = body.size; cw, ch = bw / z, bh / z
-    x = max(0, min(bw - cw, (bw - cw) / 2 + dx)); y = max(0, min(bh - ch, (bh - ch) * .35 + dy))
-    im.paste(body.resize((bw, bh), Image.BILINEAR, box=(x, y, x + cw, y + ch)), (0, 430))
-    said = [w for w, s in sc.get("words", []) if s + LEAD <= t and not w.startswith("[")]
-    if said:
-        txt = " ".join(said[(len(said) - 1) // 2 * 2:]).replace("i", "İ").upper()
-        d = ImageDraw.Draw(im); n = 76
-        while d.textlength(txt, font=ImageFont.truetype(F, n)) > 980: n -= 4
-        d.text((540, 1470), txt, font=ImageFont.truetype(F, n), fill=YEL, anchor="mm", stroke_width=10, stroke_fill=INK)
-    for h in hits:
-        if 0 <= t - h < .1: im = Image.blend(im, Image.new("RGB", im.size, WHITE), .5)
+def figure(im, cx, top, k, col=(6, 6, 9)):
+    """arkadan gorunen kapusonlu silüet"""
+    s = 3; m = Image.new("L", (BW * s, BHH * s), 0); d = ImageDraw.Draw(m)
+    P = lambda pts: [((cx + x * k) * s, (top + y * k) * s) for x, y in pts]
+    def bez(a, b, c, e):
+        return [tuple((1-t)**3*a[i]+3*(1-t)**2*t*b[i]+3*(1-t)*t*t*c[i]+t**3*e[i] for i in (0, 1)) for t in np.linspace(0, 1, 24)]
+    body = (bez((-48, 118), (-70, 150), (-150, 150), (-162, 235)) + bez((-162, 235), (-178, 330), (-180, 420), (-168, 500))
+            + [(-112, 505), (-104, 400), (-100, 520), (-92, 900), (-20, 900), (0, 640), (20, 900), (92, 900), (100, 520), (104, 400), (112, 505), (168, 500)]
+            + bez((168, 500), (180, 420), (178, 330), (162, 235)) + bez((162, 235), (150, 150), (70, 150), (48, 118)))
+    d.polygon(P(body), fill=255)
+    head = bez((-50, 130), (-92, 80), (-78, -8), (0, -12)) + bez((0, -12), (78, -8), (92, 80), (50, 130))
+    d.polygon(P(head), fill=255)
+    m = m.resize((BW, BHH), Image.LANCZOS)
+    rim = Image.new("RGB", (BW, BHH), (0, 0, 0))
+    rim.paste((150, 100, 90), (0, 0), m.filter(ImageFilter.MaxFilter(7)))
+    im.paste(rim, (0, 0), m.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(3)).point(lambda v: v // 2))
+    im.paste(col, (0, 0), m)
     return im
 
-def main(spec_path, out, check=False):
-    spec = json.load(open(spec_path)); base = os.path.dirname(os.path.abspath(spec_path))
-    sr = 44100; voices, durs = [], []
-    for sc in spec["scenes"]:
-        v = np.zeros(0)
-        if sc.get("voice"):
-            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(base, sc["voice"]), "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"], capture_output=True, check=True).stdout
-            v = np.frombuffer(raw, np.float32).astype(float)
-            assert len(v) > sr * .5, "voice file too short: " + sc["voice"]
-        voices.append(v)
-        durs.append(round(max(sc.get("min", 1.8), len(v) / sr + LEAD + TAIL) * FPS) / FPS)
-    total = sum(durs)
-    assert total <= 35, f"too long: {total:.1f}s"
-    if check:
-        sheet = Image.new("RGB", (W * len(durs), H))
-        for i, sc in enumerate(spec["scenes"]): sheet.paste(frame(sc, durs[i] - .3), (i * W, 0))
-        sheet.resize((400 * len(durs), 711)).save(out); return
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", out + ".v.mp4"], stdin=subprocess.PIPE)
-    for i, sc in enumerate(spec["scenes"]):
-        random.seed(i)
-        for n in range(round(durs[i] * FPS)): p.stdin.write(frame(sc, n / FPS).tobytes())
-    p.stdin.close(); assert p.wait() == 0
-    a = np.zeros(int(sr * total)); rng = np.random.default_rng(2)
+def scene(name, rng):
+    """(arka plan, her karede cagrilan canli katman)"""
+    if name == "sahil":
+        hor = 640
+        im = grad([(0, (18, 20, 48)), (.3, (80, 46, 84)), (.48, (214, 98, 70)), (.56, (255, 176, 96)), (.561, (96, 52, 66)), (1, (8, 10, 22))])
+        im = glow(im, 760, hor - 40, 150, (255, 190, 110)); im = glow(im, 760, hor - 30, 55, (255, 236, 190))
+        d = ImageDraw.Draw(im); d.rectangle([0, hor, BW, hor + 2], fill=(120, 66, 76))
+        waves = [(rng.uniform(0, BW), rng.uniform(0, 1) ** 1.4, rng.uniform(0, 6.3)) for _ in range(520)]
+        def live(f, t):
+            d = ImageDraw.Draw(f, "RGBA")
+            for x, q, ph in waves:
+                y = hor + 6 + q * (BHH - hor - 6); near = math.exp(-((x - 760) / (70 + q * 240)) ** 2)
+                a = int(max(0, math.sin(t * 2.2 + ph)) * (30 + 190 * near))
+                if a > 8: d.line([(x - 6 - 40 * q, y), (x + 6 + 40 * q, y)], fill=(255, 190, 130, a), width=2 + int(3 * q))
+            return f
+        bg = im.filter(ImageFilter.GaussianBlur(1.5)); fg = figure(bg.copy(), 400, 700, .78)
+        mask = Image.fromarray(((np.abs(np.asarray(fg, np.int16) - np.asarray(bg, np.int16)).max(2) > 3) * 255).astype(np.uint8))
+        def over(f, t): f = live(f, t); f.paste(fg, (0, 0), mask); return f
+        return fg, over, None
+    if name in ("sehir", "yagmur"):
+        im = grad([(0, (7, 10, 26)), (.55, (30, 34, 70)), (.75, (70, 44, 80)), (1, (10, 10, 18))])
+        d = ImageDraw.Draw(im); x = -20
+        while x < BW:
+            w = int(rng.uniform(70, 150)); top = int(rng.uniform(300, 700))
+            d.rectangle([x, top, x + w, BHH], fill=(12, 14, 28))
+            for wy in range(top + 18, BHH - 120, 34):
+                for wx in range(x + 12, x + w - 14, 26):
+                    if rng.random() < .22: d.rectangle([wx, wy, wx + 9, wy + 13], fill=(255, int(rng.uniform(170, 225)), 120))
+            x += w + 6
+        im = im.filter(ImageFilter.GaussianBlur(3 if name == "sehir" else 9))
+        cols = [(255, 180, 90), (255, 90, 110), (90, 170, 255), (255, 230, 170)]
+        for _ in range(26 if name == "sehir" else 60):
+            im = glow(im, rng.uniform(0, BW), rng.uniform(620, 1080), rng.uniform(12, 40), cols[rng.integers(4)], int(rng.uniform(100, 220)))
+        if name == "sehir":
+            def live(f, t): return f
+            fg = figure(im, 594, 700, .8); ImageDraw.Draw(fg).rectangle([0, 960, BW, 978], fill=(5, 5, 8))
+            return fg, live, None
+        drops = [(rng.uniform(0, BW), rng.uniform(0, BHH), rng.uniform(2, 7), rng.uniform(0, 1)) for _ in range(380)]
+        def live(f, t):
+            d = ImageDraw.Draw(f, "RGBA")
+            for x, y, r, sp in drops:
+                yy = (y + (t * 260 * (sp - .8) * 5 if sp > .8 else 0)) % BHH
+                d.ellipse([x - r, yy - r, x + r, yy + r * 1.4], fill=(160, 190, 230, 46), outline=(10, 12, 24, 120))
+                d.ellipse([x - r * .4, yy + r * .2, x + r * .4, yy + r], fill=(255, 235, 210, 150))
+                if sp > .8: d.line([(x, yy - 60), (x, yy - r)], fill=(190, 210, 240, 40), width=int(r))
+            return f
+        return figure(im, 594, 700, .85), live, None
+    # yol
+    hor = 520
+    im = grad([(0, (6, 9, 24)), (.3, (26, 34, 66)), (.45, (130, 72, 84)), (.456, (16, 16, 24)), (1, (4, 4, 8))])
+    d = ImageDraw.Draw(im); d.polygon([(560, hor), (628, hor), (1250, BHH), (-60, BHH)], fill=(20, 20, 28))
+    for _ in range(90):
+        x = rng.uniform(0, BW)
+        if abs(x - 594) > 60: im = glow(im, x, hor - rng.uniform(0, 40), rng.uniform(4, 11), (255, 190, 110), int(rng.uniform(90, 220)))
+    def live(f, t):
+        d = ImageDraw.Draw(f, "RGBA")
+        for lane, col in ((-.42, (255, 70, 60)), (.42, (255, 240, 205))):
+            for i in range(7):
+                q = ((i / 7 + t * (.22 if lane > 0 else .14)) % 1) ** 2
+                for dx in (-.05, .05):
+                    x = 594 + (lane + dx) * 1100 * q; y = hor + (BHH - hor) * q; r = 2 + 9 * q
+                    d.ellipse([x - r * 3, y - r * 3, x + r * 3, y + r * 3], fill=col + (45,))
+                    d.line([(x, y), (594 + (lane + dx) * 1100 * q * .86, hor + (BHH - hor) * q * .86)], fill=col + (200,), width=int(r))
+        return f
+    return im, live, (594, 700, .7)
+
+def wrap(d, text, font, maxw):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if cur and d.textlength(t, font=font) > maxw: lines.append(cur); cur = w
+        else: cur = t
+    return lines + [cur]
+
+def caption(text):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); n = 66
+    while True:
+        f = ImageFont.truetype(FONT, n); lines = wrap(d, text, f, 900)
+        if len(lines) <= 4 or n <= 44: break
+        n -= 2
+    lh = int(n * 1.3); y = BY + 560 - lh * len(lines) // 2
+    for i, l in enumerate(lines):
+        d.text((W // 2, y + i * lh), l, font=f, fill=(255, 255, 255), anchor="ma", stroke_width=7, stroke_fill=(0, 0, 0))
+    return lay
+
+def music(total, path, seed):
+    """sakin, duygusal piyano + pad (kendimiz uretiyoruz, telifsiz)"""
+    a = np.zeros(int(SR * total)); hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    chords = [[57, 60, 64], [53, 57, 60], [48, 55, 64], [55, 59, 62]]
+    if seed % 2: chords = [[50, 53, 57], [46, 53, 62], [53, 57, 60], [48, 55, 64]]
     def add(at, sig):
-        i = int(at * sr); n = min(len(sig), len(a) - i)
+        i = int(at * SR); n = min(len(sig), len(a) - i)
         if n > 0: a[i:i + n] += sig[:n]
-    tt = lambda d: np.arange(int(sr * d)) / sr
-    x = tt(.25); kick = .22 * np.sin(2 * np.pi * (45 * x + 6 * (1 - np.exp(-x * 25)))) * np.exp(-x * 14)
-    x = tt(.05); hat = .05 * rng.standard_normal(len(x)) * np.exp(-x * 90)
-    x = tt(.4); boom = .4 * np.sin(2 * np.pi * (38 * x + 4 * (1 - np.exp(-x * 20)))) * np.exp(-x * 7)
-    x = tt(.18); whoosh = .25 * rng.standard_normal(len(x)) * np.sin(np.pi * x / .18) ** 2
-    beat = 60 / spec.get("bpm", 112)
-    for i in range(int(total / beat) + 1): add(i * beat, kick); add(i * beat + beat / 2, hat)
-    t0 = 0
-    for sc, v, d in zip(spec["scenes"], voices, durs):
-        add(t0, whoosh)
-        for h in sc.get("hits", []): add(t0 + h, boom)
-        if len(v): add(t0 + LEAD, v / np.abs(v).max() * .85)
-        t0 += d
-    a = np.clip(a, -1, 1) * .95
-    with wave.open(out + ".wav", "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a * 32767).astype(np.int16).tobytes())
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out + ".v.mp4", "-i", out + ".wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
-    os.remove(out + ".v.mp4"); os.remove(out + ".wav")
+    def key(m, vel, L=2.2):
+        t = np.arange(int(SR * L)) / SR
+        s = sum(np.sin(2 * np.pi * hz(m) * h * t) * np.exp(-t * (1.6 + h)) / h ** 1.6 for h in (1, 2, 3, 4))
+        return vel * s * np.minimum(1, t / .006)
+    bar = 2.4
+    for b in range(int(total / bar) + 1):
+        c = chords[b % 4]
+        for i, m in enumerate([c[0], c[1], c[2], c[0] + 12, c[2], c[1]]): add(b * bar + i * bar / 6, key(m + 12, .16))
+        add(b * bar, key(c[0] - 12, .3, 2.4))
+        t = np.arange(int(SR * bar * 1.1)) / SR
+        pad = sum(np.sin(2 * np.pi * hz(m) * t) + .5 * np.sin(2 * np.pi * hz(m) * 1.004 * t) for m in c)
+        add(b * bar, .035 * pad * np.sin(np.pi * t / t[-1]))
+    echo = int(SR * .31)
+    for g in (.35, .18): a[echo:] += g * a[:-echo].copy(); echo *= 2
+    t = np.arange(len(a)) / SR
+    a *= np.minimum(1, t / .15) * np.minimum(1, (total - t) / .7)
+    a = a / np.abs(a).max() * .8
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype(np.int16).tobytes())
+
+def has_audio(p):
+    return "audio" in subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", p], capture_output=True, text=True).stdout
+
+def main(spec_path, out, check=False):
+    spec = json.load(open(spec_path, encoding="utf-8")); total = float(spec.get("sure", 8)); assert 5 <= total <= 35
+    seed = int(spec.get("seed", 1)); rng = np.random.default_rng(seed); cap = caption(spec["text"]); clip = spec.get("klip")
+    if clip:
+        assert os.path.exists(clip), "klip yok: " + clip
+        cap.save(out + ".cap.png")
+        src = ["-stream_loop", "-1", "-i", clip]
+        if has_audio(clip): au, amap = [], "0:a"
+        else:
+            music(total, out + ".wav", seed); au, amap = ["-i", out + ".wav"], "2:a"
+        vf = (f"[0:v]scale={W}:{BH}:force_original_aspect_ratio=increase,crop={W}:{BH},fps={FPS},"
+              f"pad={W}:{H}:0:{BY}:black[v0];[v0][1:v]overlay=0:0[v]")
+        cmd = ["ffmpeg", "-v", "error", "-y"] + src + ["-i", out + ".cap.png"] + au + ["-filter_complex", vf, "-map", "[v]", "-map", amap,
+               "-t", str(total), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
+        if check: cmd = cmd[:cmd.index("-t")] + ["-frames:v", "1", "-an", out]; cmd.remove("-map"); cmd.remove(amap)
+        subprocess.run(cmd, check=True); os.remove(out + ".cap.png")
+        if os.path.exists(out + ".wav"): os.remove(out + ".wav")
+        print("ok", out); return
+    base, live, extra = scene(spec.get("scene", "sahil"), rng)
+    if extra: base = figure(base, extra[0], extra[1], extra[2])
+    yy, xx = np.mgrid[0:BH, 0:W]
+    vig = (1 - .55 * np.clip(((xx / W - .5) ** 2 + (yy / BH - .5) ** 2) * 2 - .1, 0, 1)).astype(np.float32)[..., None]
+    grain = [rng.normal(0, 6, (BH, W, 1)).astype(np.float32) for _ in range(6)]
+    def frame(k):
+        t = k / FPS; f = live(base.copy(), t)
+        z = 1 + .09 * t / total; cw, ch = BW / z, BHH / z
+        f = f.resize((W, BH), Image.BILINEAR, box=((BW - cw) / 2, (BHH - ch) / 2, (BW + cw) / 2, (BHH + ch) / 2))
+        A = np.clip(np.asarray(f, np.float32) * vig * min(1, .4 + t * 2) + grain[k % 6], 0, 255).astype(np.uint8)
+        im = Image.new("RGB", (W, H), (0, 0, 0)); im.paste(Image.fromarray(A), (0, BY)); im.paste(cap, (0, 0), cap)
+        return im
+    if check: frame(FPS * 3).save(out); return
+    music(total, out + ".wav", seed)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", out + ".wav",
+        "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "44100",
+        "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    for k in range(int(total * FPS)): p.stdin.write(frame(k).tobytes())
+    p.stdin.close(); assert p.wait() == 0; os.remove(out + ".wav")
     print(f"ok {out} {total:.1f}s")
 
 if __name__ == "__main__":

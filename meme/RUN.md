@@ -9,32 +9,26 @@ Bu otomasyon nasdaqmete otomasyonlarından TAMAMEN AYRIDIR.
 - Yalnızca bu repodaki `meme/` klasörünü değiştir. Kökteki dosyalar, videos/ ve threads/ diğer otomasyonundur. onurbey-2'ye dokunma.
 - Anahtarları repoya veya dosyaya ASLA yazma (repo herkese açık).
 
-## İçerik kuralları (kullanıcının önceliği)
-1. Borsayı kötüleme. Telegram/gruplarla dalga geçme, dolandırıcılık çağrışımı yok.
-2. "Takip et", "kanal", "link", "bio" çağrısı YOK: ne videoda, ne seste, ne açıklamada.
-3. Kazanç vaadi, "garanti", yatırım tavsiyesi, gerçek hisse kodu yok.
-4. Meme tarzı: POV / durum esprisi, yatırımcının tatlı halleri. Espriyle biter, mantıklı olsun.
-5. Her video yeni bir espri (log.json'a bak). Aynı ana karakter. Hedef 10-15 sn, asla 35'i geçme.
-6. Başkasının videosunu/film/maç klibini indirme veya kullanma.
-7. Her videoda seslendirme şart. Art arda aynı sesi kullanma.
+> 12 Aralık 2026 kullanıcı isteği: yeni stil. Bu dosya, görev metnindeki "seslendirme şart / her video yeni ses / meme karakteri" ifadelerinden ÖNCELİKLİDİR.
 
-## Ses (ElevenLabs bağlayıcısı, model eleven_v3, generations_count 1)
-Havuz: lxZLq5dcyw12UangGJgN (Cavit), 7VqWGAWwo2HMrylfKrcm (Fatih), IuRRIAcbQK5AQk1XevPj (Doga),
-c9eIhSvMHBxtYhLX4oBt (Orcun), djCrLiIhRk9t9j1Zxmy4 (Semih, seyrek).
-Sahne başına bir üretim (2-3 sahne, kısa cümleler). Duygu etiketi kullanılabilir.
-creative_get_flow_run_status ile mp3 adresini ve kelime zamanlarını al, curl ile indir.
-Üretimi asla ikinci kez tetikleme (kredi harcar).
-KREDİ SINIRI (4 Ocak 2027'ye kadar): bir videodaki tüm ses metinlerinin toplamı (etiketler dahil) en fazla 100 karakter, 2 sahne.
+## Stil: sinematik tek cümle (örnek sayfa: TikTok @borsacgen)
+- Siyah çerçeve, ortada sinematik görüntü, ortasında kalın beyaz siyah kenarlı TEK cümle, duygusal müzik. Seslendirme YOK, ElevenLabs çağrılmaz (kredi harcanmaz).
+- Cümle: küçük harfle, en fazla ~90 karakter, borsayla ilgili hayal / "biz bize" meme sözü. Kalıplar: "... ben", "... evren", "a + b + c", "vazgeçecekken içimdeki ...".
+- "cuma akşamı / cumartesi / hafta sonu / alarm" tarzı durum hikâyeleri YOK.
+- Örnek ton (aynen tekrar etme; log.json'a bak): "annemin \"o telefonda ne yapıyorsun\" dediği şeyle ona ev aldığım evren" · "sattığım hisse uçunca \"zaten uzun vadeci değildim\" diyen ben".
+- Başka sayfaların cümlelerini kopyalama. Ölüm haberi gibi asılsız haber yazma.
+
+## İçerik kuralları
+1. Borsayı ve Telegram gruplarını kötüleme.
+2. "Takip et / kanal / link / bio" çağrısı hiçbir yerde yok.
+3. Kazanç vaadi, "garanti", yatırım tavsiyesi, gerçek hisse kodu yok.
+4. İnternetten video indirme. Yalnızca kullanıcının meme/klipler/ klasörüne koyduğu klipleri kullan.
 
 ## Video
-spec.json (geçici klasörde, mp3'lerle birlikte):
-{"bpm":112,"scenes":[{"head":["POV: ...","..."],"bg":[40,54,100],"mood":"sleep",
- "prop":{"type":"clock","text":"09:59","good":true},"voice":"1.mp3",
- "words":[["Ama",0.14],["seans",0.24]],"hits":[1.8]}]}
-mood: happy, sleep, tired, shock, cool, cry. prop: clock(text,good), panel(title,text,good), chart, chat(messages), veya boş.
-Gerekirse memevid.py'ye yeni görsel öğe eklenebilir.
+spec.json: {"text":"...","scene":"sahil|sehir|yagmur|yol","seed":<yeni sayı>,"sure":8}
+meme/klipler/ içinde klip varsa "klip":"meme/klipler/<dosya>" ekle (son kullanılanı tekrarlama); yoksa scene kullan, art arda aynı sahne olmasın.
     python3 meme/memevid.py spec.json check.png --check   # kareye Read ile bak
-    python3 meme/memevid.py spec.json out.mp4
+    python3 meme/memevid.py spec.json out.mp4             # repo kökünden çalıştır
 ffprobe ile video VE ses akışını doğrula. Ses eksikse paylaşma.
 
 ## Paylaşım
@@ -46,4 +40,4 @@ ffprobe ile video VE ses akışını doğrula. Ses eksikse paylaşma.
    metadata:{instagram:{type: reel, shouldShareToFeed: true, isAiGenerated: true}}}
    Saat geçmişse ve 3 saatten az gecikme varsa 10 dakika sonrasına planla; daha fazlaysa atla.
 5. Açıklama: 1-2 kısa komik satır + 5-8 hashtag. Çağrı yok.
-6. meme/log.json'a tarih, saat, konu, ses, buffer post id ekle; push.
+6. meme/log.json'a tarih, saat, konu (cümle), sahne/klip, buffer post id ekle; push.
