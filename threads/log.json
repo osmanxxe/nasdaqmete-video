@@ -158,5 +158,13 @@
   "ticker": "TRLN",
   "pct": 46.9,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "ek-1918",
+  "format": "hikaye",
+  "ticker": "BIOA",
+  "pct": 33.03,
+  "tutar": 0
  }
 ]

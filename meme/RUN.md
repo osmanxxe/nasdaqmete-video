@@ -44,3 +44,5 @@ ffprobe ile video VE ses akışını doğrula. Ses eksikse paylaşma.
    Saat geçmişse ve 3 saatten az gecikme varsa 10 dakika sonrasına planla; daha fazlaysa atla.
 5. Açıklama: 1-2 kısa komik satır + 5-8 hashtag. Çağrı yok.
 6. meme/log.json'a tarih, saat, konu (cümle), sahne/klip, buffer post id ekle; push.
+
+> GÖRSEL/VİDEO ADRESİ: jsDelivr 200 dönmezse (ör. 403; repo büyüdü) veya Buffer "could not be read" derse aynı dosya için `https://raw.githubusercontent.com/osmanxxe/nasdaqmete-video/<commit-sha>/<yol>` kullan.

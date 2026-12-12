@@ -61,6 +61,15 @@ Thread'in 1. parçası (görselli) ve 2. parçası:
   kanala çağrı yalnızca 2. parçada: `Kanal link bioda :))`
 - Konu etiketi her gönderide: `metadata.threads.topic: "Borsa"`. Metne # etiketi ekleme.
 
+## HİKÂYE ANLATIMI (kullanıcı isteği, 12 Aralık 2026; aşağıdaki metin şablonlarından ve satır sınırlarından ÖNCELİKLİ)
+Izlenme düşük: her gönderi haber satırı değil, küçük bir hikâye olsun. Thread 3-4 parça, her parça 500 karakterden kısa:
+1. (görselli) Kanca: ilk satır ≤60 karakter, hisse kodu + yüzde, merak boşluğu ("ortada açıklama yok" gibi). 2-3 kısa satır sahne, sonu 👇.
+2. Gelişme: ne oldu, neden konuşuluyor (yalnızca kaynakta görülen bilgi).
+3. Dönüm noktası / risk + rakamlar (FORMAT B'de TL hesabı burada) + gerçek bir soru + "Yatırım tavsiyesi değildir."
+4. `Kanal link bioda :))`
+Uydurma kişi, "ben aldım/kazandım", takipçi hikâyesi veya kaynakta olmayan olay YAZMA. Her gönderide farklı hikâye kalıbı.
+`metadata.threads.thread` bu parçaların tamamını içerir; `text` = 1. parça.
+
 ## 4. Yayınla
 1. PNG'yi `threads/img/` altına koy, `threads/log.json`'a `{"date","slot","format","ticker","pct","tutar"}` ekle, commit + push (main). `threads/img`'de 40'tan fazla PNG varsa en eskileri `git rm`.
 2. Adres: `https://cdn.jsdelivr.net/gh/osmanxxe/nasdaqmete-video@main/threads/img/DOSYA.png` — `curl -sI` ile `HTTP/2 200` ve `content-type: image/png` doğrula (5 kez 30 sn arayla dene).
@@ -71,3 +80,5 @@ Thread'in 1. parçası (görselli) ve 2. parçası:
 
 ## 5. Rapor
 Hisse, yüzde, format, tutar, saat. Hata varsa ne olduğu, ne denendiği ve neyin paylaşılmadığı.
+
+> GÖRSEL/VİDEO ADRESİ: jsDelivr 200 dönmezse (ör. 403; repo büyüdü) veya Buffer "could not be read" derse aynı dosya için `https://raw.githubusercontent.com/osmanxxe/nasdaqmete-video/<commit-sha>/<yol>` kullan.

@@ -164,3 +164,5 @@ Bir üretim başarısızsa o satırı bir kez yeniden üret; yine olmazsa dur ve
 
 ## 6. Rapor
 Kısa özet: hisse, yüzde, video dosyası, gönderinin saati. Hata olduysa ne olduğunu ve hiçbir şeyin paylaşılmadığını yaz.
+
+> GÖRSEL/VİDEO ADRESİ: jsDelivr 200 dönmezse (ör. 403; repo büyüdü) veya Buffer "could not be read" derse aynı dosya için `https://raw.githubusercontent.com/osmanxxe/nasdaqmete-video/<commit-sha>/<yol>` kullan.
