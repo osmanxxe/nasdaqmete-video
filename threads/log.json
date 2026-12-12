@@ -174,5 +174,13 @@
   "ticker": "LX",
   "pct": 39.55,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "23",
+  "format": "B",
+  "ticker": "CHWY",
+  "pct": 32.21,
+  "tutar": 200000
  }
 ]
