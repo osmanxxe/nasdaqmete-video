@@ -89,6 +89,34 @@ def scene(name, rng):
                 if sp > .8: d.line([(x, yy - 60), (x, yy - r)], fill=(190, 210, 240, 40), width=int(r))
             return f
         return figure(im, 594, 700, .85), live, None
+    if name in ("dag", "yildiz", "kar"):
+        sky = {"dag": [(0, (30, 44, 84)), (.45, (150, 96, 130)), (.62, (255, 170, 120)), (1, (60, 40, 66))],
+               "yildiz": [(0, (3, 4, 16)), (.55, (18, 24, 62)), (.8, (50, 40, 90)), (1, (8, 8, 20))],
+               "kar": [(0, (26, 38, 62)), (.55, (90, 110, 144)), (.75, (150, 164, 190)), (1, (36, 44, 66))]}[name]
+        im = grad(sky)
+        if name != "kar": im = glow(im, rng.uniform(200, 990), rng.uniform(230, 420), 60, (255, 236, 205))
+        if name == "yildiz":
+            d = ImageDraw.Draw(im)
+            for _ in range(420):
+                x, y = rng.uniform(0, BW), rng.uniform(0, 800); r = rng.uniform(.6, 2.4); v = int(rng.uniform(110, 255))
+                d.ellipse([x - r, y - r, x + r, y + r], fill=(v, v, 255))
+        d = ImageDraw.Draw(im)
+        for i, base_y in enumerate((700, 820, 940)):
+            pts = [(-20, BHH)] + [(x, base_y + rng.uniform(-110, 70)) for x in range(-20, BW + 160, 130)] + [(BW + 140, BHH)]
+            v = 3 - i
+            d.polygon(pts, fill=(12 + v * 14, 12 + v * 12, 26 + v * 20))
+        if name == "kar":
+            flakes = [(rng.uniform(0, BW), rng.uniform(0, BHH), rng.uniform(1.5, 6), rng.uniform(.5, 1.5)) for _ in range(300)]
+            def live(f, t):
+                d = ImageDraw.Draw(f, "RGBA")
+                for x, y, r, sp in flakes:
+                    xx = x + math.sin(t * sp + y) * 18; yy = (y + t * 90 * sp) % BHH
+                    d.ellipse([xx - r, yy - r, xx + r, yy + r], fill=(235, 242, 255, int(60 + r * 28)))
+                return f
+        else:
+            def live(f, t): return f
+        cx = int(rng.uniform(330, 860))
+        return figure(im, cx, 700, .75), live, None
     # yol
     hor = 520
     im = grad([(0, (6, 9, 24)), (.3, (26, 34, 66)), (.45, (130, 72, 84)), (.456, (16, 16, 24)), (1, (4, 4, 8))])
@@ -158,9 +186,24 @@ def music(total, path, seed):
 def has_audio(p):
     return "audio" in subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", p], capture_output=True, text=True).stdout
 
+TONLAR = {"dogal": np.float32([1, 1, 1]), "mavi": np.float32([.72, .92, 1.3]), "sicak": np.float32([1.22, 1.0, .74]),
+          "mor": np.float32([1.08, .82, 1.25]), "yesil": np.float32([.76, 1.12, .96])}
+
+def tekrar_kontrol(spec):
+    log = os.path.join(os.path.dirname(os.path.abspath(__file__)), "log.json")
+    if not os.path.exists(log): return
+    old = json.load(open(log, encoding="utf-8"))
+    norm = lambda x: "".join(c for c in x.lower() if c.isalnum())
+    for e in old:
+        if norm(e.get("konu", "")) == norm(spec["text"]): sys.exit("HATA: bu yazi daha once kullanildi")
+    if not spec.get("klip"):
+        last = [(e.get("sahne"), e.get("ton")) for e in old if e.get("sahne")]
+        if (spec.get("scene", "sahil"), spec.get("ton", "dogal")) in last: sys.exit("HATA: bu sahne+ton daha once kullanildi")
+        if last and last[-1][0] == spec.get("scene", "sahil"): sys.exit("HATA: onceki videoyla ayni sahne")
+
 def main(spec_path, out, check=False):
     spec = json.load(open(spec_path, encoding="utf-8")); total = float(spec.get("sure", 8)); assert 5 <= total <= 35
-    seed = int(spec.get("seed", 1)); rng = np.random.default_rng(seed); cap = caption(spec["text"]); clip = spec.get("klip")
+    seed = int(spec.get("seed", 1)); rng = np.random.default_rng(seed); cap = caption(spec["text"]); clip = spec.get("klip"); tekrar_kontrol(spec)
     if clip:
         assert os.path.exists(clip), "klip yok: " + clip
         cap.save(out + ".cap.png")
@@ -177,6 +220,7 @@ def main(spec_path, out, check=False):
         if os.path.exists(out + ".wav"): os.remove(out + ".wav")
         print("ok", out); return
     base, live, extra = scene(spec.get("scene", "sahil"), rng)
+    ton = TONLAR[spec.get("ton", "dogal")]
     if extra: base = figure(base, extra[0], extra[1], extra[2])
     yy, xx = np.mgrid[0:BH, 0:W]
     vig = (1 - .55 * np.clip(((xx / W - .5) ** 2 + (yy / BH - .5) ** 2) * 2 - .1, 0, 1)).astype(np.float32)[..., None]
@@ -185,7 +229,7 @@ def main(spec_path, out, check=False):
         t = k / FPS; f = live(base.copy(), t)
         z = 1 + .09 * t / total; cw, ch = BW / z, BHH / z
         f = f.resize((W, BH), Image.BILINEAR, box=((BW - cw) / 2, (BHH - ch) / 2, (BW + cw) / 2, (BHH + ch) / 2))
-        A = np.clip(np.asarray(f, np.float32) * vig * min(1, .4 + t * 2) + grain[k % 6], 0, 255).astype(np.uint8)
+        A = np.clip(np.asarray(f, np.float32) * ton * vig * min(1, .4 + t * 2) + grain[k % 6], 0, 255).astype(np.uint8)
         im = Image.new("RGB", (W, H), (0, 0, 0)); im.paste(Image.fromarray(A), (0, BY)); im.paste(cap, (0, 0), cap)
         return im
     if check: frame(FPS * 3).save(out); return

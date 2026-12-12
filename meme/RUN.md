@@ -18,6 +18,9 @@ Bu otomasyon nasdaqmete otomasyonlarından TAMAMEN AYRIDIR.
 - Örnek ton (aynen tekrar etme; log.json'a bak): "annemin \"o telefonda ne yapıyorsun\" dediği şeyle ona ev aldığım evren" · "sattığım hisse uçunca \"zaten uzun vadeci değildim\" diyen ben".
 - Başka sayfaların cümlelerini kopyalama. Ölüm haberi gibi asılsız haber yazma.
 
+## Tekrar yok (kullanıcı kuralı)
+Her videoda FARKLI arka plan ve FARKLI yazı. log.json kaydına "konu" (cümlenin tamamı), "sahne", "ton" alanlarını mutlaka yaz; memevid.py tekrarı reddeder, o durumda başka yazı/sahne/ton seç.
+
 ## İçerik kuralları
 1. Borsayı ve Telegram gruplarını kötüleme.
 2. "Takip et / kanal / link / bio" çağrısı hiçbir yerde yok.
@@ -25,7 +28,7 @@ Bu otomasyon nasdaqmete otomasyonlarından TAMAMEN AYRIDIR.
 4. İnternetten video indirme. Yalnızca kullanıcının meme/klipler/ klasörüne koyduğu klipleri kullan.
 
 ## Video
-spec.json: {"text":"...","scene":"sahil|sehir|yagmur|yol","seed":<yeni sayı>,"sure":8}
+spec.json: {"text":"...","scene":"sahil|sehir|yagmur|yol|dag|yildiz|kar","ton":"dogal|mavi|sicak|mor|yesil","seed":<yeni sayı>,"sure":8}
 meme/klipler/ içinde klip varsa "klip":"meme/klipler/<dosya>" ekle (son kullanılanı tekrarlama); yoksa scene kullan, art arda aynı sahne olmasın.
     python3 meme/memevid.py spec.json check.png --check   # kareye Read ile bak
     python3 meme/memevid.py spec.json out.mp4             # repo kökünden çalıştır
