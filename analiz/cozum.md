@@ -6,3 +6,8 @@
 | izlenme var, paylaşım yok | içerik | arkadaşa göndertecek tek bir an; açıklamada tek istek |
 | izlenme var, takip yok | profil | kancayı değiştirme; kullanıcıdan profil ekran görüntüsü iste (ig-profile) |
 Ölçü: izlenme / hesabın medyanı ve erişim başına paylaşım. Saat/gün en son bakılır. Az veriyle kesin konuşma.
+
+## Her zaman dikkate al
+- Kanca kalıbını çeşitlendir; aynı kalıp art arda gelmesin.
+- Skill önerisi kullanıcının sabit kurallarıyla çelişirse sabit kural geçerli.
+- Profil ve yorum önerileri elle yapılır: raporda belirt, kendin uygulama.
