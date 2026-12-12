@@ -134,5 +134,13 @@
   "ticker": "IQ",
   "pct": 40.33,
   "tutar": 100000
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "15",
+  "format": "A",
+  "ticker": "CABO",
+  "pct": 83.72,
+  "tutar": 0
  }
 ]
