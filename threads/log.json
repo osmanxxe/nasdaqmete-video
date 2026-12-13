@@ -182,5 +182,13 @@
   "ticker": "CHWY",
   "pct": 32.21,
   "tutar": 200000
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "13",
+  "format": "B",
+  "ticker": "CABO",
+  "pct": 168.71,
+  "tutar": 400000
  }
 ]
