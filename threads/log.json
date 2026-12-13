@@ -222,5 +222,13 @@
   "ticker": "ALMS",
   "pct": 26.97,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "23",
+  "format": "B",
+  "ticker": "MEI",
+  "pct": 26.1,
+  "tutar": 300000
  }
 ]
