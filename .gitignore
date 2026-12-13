@@ -1,3 +1,5 @@
 videos/*.wav
 *.tmp.mp4
 work/
+seri/work/
+seri/node_modules/
