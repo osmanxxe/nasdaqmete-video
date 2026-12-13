@@ -198,5 +198,13 @@
   "ticker": "SFIX",
   "pct": 55.06,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "18",
+  "format": "B",
+  "ticker": "IQ",
+  "pct": 40.33,
+  "tutar": 500000
  }
 ]
