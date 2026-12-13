@@ -214,5 +214,13 @@
   "ticker": "TRLN",
   "pct": 46.9,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "ALMS",
+  "pct": 26.97,
+  "tutar": 0
  }
 ]
