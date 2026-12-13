@@ -245,5 +245,22 @@
    "TA7RCSTD5b2z14h1TDTX"
   ],
   "senaryo": "Çatıya panel parası, akan çatı"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "aksam",
+  "ticker": "LANV",
+  "pct": 69,
+  "donem": "hafta",
+  "tutar": 20000,
+  "isimler": [
+   "Tolga",
+   "Emre"
+  ],
+  "sesler": [
+   "7VqWGAWwo2HMrylfKrcm",
+   "Q5n6GDIjpN0pLOlycRFT"
+  ],
+  "senaryo": "Lanvin ceket itirafı, hisse uçtu"
  }
 ]
