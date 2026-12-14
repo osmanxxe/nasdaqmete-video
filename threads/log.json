@@ -262,5 +262,13 @@
   "ticker": "TRLN",
   "pct": 61.74,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "IH",
+  "pct": 33.98,
+  "tutar": 0
  }
 ]
