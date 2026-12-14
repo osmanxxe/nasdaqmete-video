@@ -262,5 +262,22 @@
    "Q5n6GDIjpN0pLOlycRFT"
   ],
   "senaryo": "Lanvin ceket itirafı, hisse uçtu"
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "ogle",
+  "ticker": "ALMS",
+  "pct": 27,
+  "donem": "gün",
+  "tutar": 75000,
+  "isimler": [
+   "Deniz",
+   "Arda"
+  ],
+  "sesler": [
+   "ewgzwVywwo2pwiucAGxW",
+   "djCrLiIhRk9t9j1Zxmy4"
+  ],
+  "senaryo": "Sedef ilacı başvurusu, panikle satış"
  }
 ]
