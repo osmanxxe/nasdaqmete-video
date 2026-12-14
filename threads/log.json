@@ -270,5 +270,13 @@
   "ticker": "IH",
   "pct": 33.98,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "23",
+  "format": "B",
+  "ticker": "LANV",
+  "pct": 71.62,
+  "tutar": 100000
  }
 ]
