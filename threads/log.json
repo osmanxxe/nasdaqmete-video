@@ -254,5 +254,13 @@
   "ticker": "CABO",
   "pct": 74.6,
   "tutar": 200000
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "19",
+  "format": "A",
+  "ticker": "TRLN",
+  "pct": 61.74,
+  "tutar": 0
  }
 ]
