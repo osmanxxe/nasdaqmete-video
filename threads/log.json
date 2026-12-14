@@ -246,5 +246,13 @@
   "ticker": "LX",
   "pct": 39.55,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "18",
+  "format": "B",
+  "ticker": "CABO",
+  "pct": 74.6,
+  "tutar": 200000
  }
 ]
