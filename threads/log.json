@@ -230,5 +230,13 @@
   "ticker": "MEI",
   "pct": 26.1,
   "tutar": 300000
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "13",
+  "format": "B",
+  "ticker": "SFIX",
+  "pct": 55.06,
+  "tutar": 150000
  }
 ]
