@@ -313,5 +313,22 @@
    "TA7RCSTD5b2z14h1TDTX"
   ],
   "senaryo": "Uzun vadeci Rıza sabah satmış"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "aksam",
+  "ticker": "SPWH",
+  "pct": 95,
+  "donem": "gün",
+  "tutar": 25000,
+  "isimler": [
+   "Kaan",
+   "Murat"
+  ],
+  "sesler": [
+   "7VqWGAWwo2HMrylfKrcm",
+   "Q5n6GDIjpN0pLOlycRFT"
+  ],
+  "senaryo": "Avcı dükkânı alım teklifi, geçen hafta satmış"
  }
 ]
