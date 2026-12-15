@@ -302,5 +302,13 @@
   "ticker": "SPWH",
   "pct": 105.8,
   "tutar": 300000
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "19",
+  "format": "A",
+  "ticker": "KYNB",
+  "pct": 57.41,
+  "tutar": 0
  }
 ]
