@@ -294,5 +294,13 @@
   "ticker": "TRLN",
   "pct": 60.31,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "18",
+  "format": "B",
+  "ticker": "SPWH",
+  "pct": 105.8,
+  "tutar": 300000
  }
 ]
