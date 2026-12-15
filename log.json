@@ -296,5 +296,22 @@
    "lxZLq5dcyw12UangGJgN"
   ],
   "senaryo": "Yarım dolarlık petrol, dipte satan"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "ogle",
+  "ticker": "TMCI",
+  "pct": 28.7,
+  "donem": "gün",
+  "tutar": 40000,
+  "isimler": [
+   "Barış",
+   "Volkan"
+  ],
+  "sesler": [
+   "c9eIhSvMHBxtYhLX4oBt",
+   "TA7RCSTD5b2z14h1TDTX"
+  ],
+  "senaryo": "Uzun vadeci Rıza sabah satmış"
  }
 ]
