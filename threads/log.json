@@ -310,5 +310,13 @@
   "ticker": "KYNB",
   "pct": 57.41,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "LAES",
+  "pct": 47.88,
+  "tutar": 0
  }
 ]
