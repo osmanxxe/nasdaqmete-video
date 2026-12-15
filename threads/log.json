@@ -286,5 +286,13 @@
   "ticker": "NXTC",
   "pct": 200.64,
   "tutar": 500000
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "15",
+  "format": "A",
+  "ticker": "TRLN",
+  "pct": 60.31,
+  "tutar": 0
  }
 ]
