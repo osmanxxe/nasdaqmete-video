@@ -318,5 +318,13 @@
   "ticker": "LAES",
   "pct": 47.88,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "23",
+  "format": "B",
+  "ticker": "MBX",
+  "pct": 68.87,
+  "tutar": 400000
  }
 ]
