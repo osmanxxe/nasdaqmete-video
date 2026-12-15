@@ -1,1 +1,23 @@
-{"start":null,"balance":25000,"position":null,"history":[],"bitti":false}
+{
+ "start": "2026-12-15",
+ "balance": 25000,
+ "position": {
+  "ticker": "RLAY",
+  "entry": 22.805,
+  "gain": 16.47089,
+  "time": "18:38",
+  "date": "2026-12-15",
+  "name": "Relay Therapeutics, Inc."
+ },
+ "history": [
+  {
+   "date": "2026-12-15",
+   "n": 1,
+   "ticker": "RLAY",
+   "entry": 22.805,
+   "balance": 25000,
+   "prev": null
+  }
+ ],
+ "bitti": false
+}
