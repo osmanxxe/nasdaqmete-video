@@ -330,5 +330,22 @@
    "Q5n6GDIjpN0pLOlycRFT"
   ],
   "senaryo": "Avcı dükkânı alım teklifi, geçen hafta satmış"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "ogle",
+  "ticker": "KYNB",
+  "pct": 63,
+  "donem": "gün",
+  "tutar": 15000,
+  "isimler": [
+   "Yiğit",
+   "Selim"
+  ],
+  "sesler": [
+   "ewgzwVywwo2pwiucAGxW",
+   "djCrLiIhRk9t9j1Zxmy4"
+  ],
+  "senaryo": "Paran uyudu, haber bekleyen Selim"
  }
 ]
