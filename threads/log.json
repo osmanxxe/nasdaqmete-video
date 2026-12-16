@@ -366,5 +366,13 @@
   "ticker": "CANG",
   "pct": 46.15,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "23",
+  "format": "B",
+  "ticker": "FRVO",
+  "pct": 30.24,
+  "tutar": 200000
  }
 ]
