@@ -350,5 +350,13 @@
   "ticker": "SKIL",
   "pct": 55.43,
   "tutar": 500000
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "19",
+  "format": "A",
+  "ticker": "XENE",
+  "pct": 31.09,
+  "tutar": 0
  }
 ]
