@@ -347,5 +347,22 @@
    "djCrLiIhRk9t9j1Zxmy4"
   ],
   "senaryo": "Paran uyudu, haber bekleyen Selim"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "aksam",
+  "ticker": "SKIL",
+  "pct": 60,
+  "donem": "gün",
+  "tutar": 50000,
+  "isimler": [
+   "Tuncay",
+   "Kerem"
+  ],
+  "sesler": [
+   "tILIOdKERNNbBHVEXk7I",
+   "lxZLq5dcyw12UangGJgN"
+  ],
+  "senaryo": "Para bankada uyuyor, faiz kutlaması"
  }
 ]
