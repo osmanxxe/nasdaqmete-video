@@ -334,5 +334,13 @@
   "ticker": "CABO",
   "pct": 79.07,
   "tutar": 150000
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "15",
+  "format": "A",
+  "ticker": "SPWH",
+  "pct": 94.2,
+  "tutar": 0
  }
 ]
