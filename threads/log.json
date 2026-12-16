@@ -1,1 +1,354 @@
-[{"date": "2026-12-08", "slot": "13", "format": "B", "ticker": "AGXI", "pct": 481, "tutar": 100000}, {"date": "2026-12-08", "slot": "15", "format": "A", "ticker": "AGXI", "pct": 481, "tutar": 0}, {"date": "2026-12-08", "slot": "18", "format": "B", "ticker": "ASPI", "pct": 58, "tutar": 200000}, {"date": "2026-12-08", "slot": "2130", "format": "A", "ticker": "LANV", "pct": 50, "tutar": 0}, {"date": "2026-12-09", "slot": "2130", "format": "A", "ticker": "MBX", "pct": 52.71, "tutar": 0}, {"date": "2026-12-10", "slot": "13", "format": "B", "ticker": "MOD", "pct": 75.44, "tutar": 300000}, {"date": "2026-12-10", "slot": "15", "format": "A", "ticker": "XTND", "pct": 70.66, "tutar": 0}, {"date": "2026-12-10", "slot": "18", "format": "B", "ticker": "AGXI", "pct": 55.25, "tutar": 500000}, {"date": "2026-12-10", "slot": "19", "format": "A", "ticker": "MOD", "pct": 70.51, "tutar": 0}, {"date": "2026-12-10", "slot": "2130", "format": "A", "ticker": "XTND", "pct": 67.49, "tutar": 0}, {"date": "2026-12-10", "slot": "23", "format": "B", "ticker": "XTND", "pct": 51.91, "tutar": 150000}, {"date": "2026-12-11", "slot": "13", "format": "B", "ticker": "MOD", "pct": 70.93, "tutar": 200000}, {"date": "2026-12-11", "slot": "15", "format": "A", "ticker": "CNEY", "pct": 594.62, "tutar": 0}, {"date": "2026-12-11", "slot": "18", "format": "B", "ticker": "XTND", "pct": 61.96, "tutar": 400000}, {"date": "2026-12-11", "slot": "19", "format": "A", "ticker": "CABO", "pct": 147.33, "tutar": 0}, {"date": "2026-12-11", "slot": "23", "format": "B", "ticker": "SFIX", "pct": 48.09, "tutar": 300000}, {"date": "2026-12-12", "slot": "13", "format": "B", "ticker": "IQ", "pct": 40.33, "tutar": 100000}, {"date": "2026-12-12", "slot": "15", "format": "A", "ticker": "CABO", "pct": 83.72, "tutar": 0}, {"date": "2026-12-12", "slot": "18", "format": "B", "ticker": "SFIX", "pct": 55.06, "tutar": 500000}, {"date": "2026-12-12", "slot": "19", "format": "A", "ticker": "TRLN", "pct": 46.9, "tutar": 0}, {"date": "2026-12-12", "slot": "ek-1918", "format": "hikaye", "ticker": "BIOA", "pct": 33.03, "tutar": 0}, {"date": "2026-12-12", "slot": "2130", "format": "A", "ticker": "LX", "pct": 39.55, "tutar": 0}, {"date": "2026-12-12", "slot": "23", "format": "B", "ticker": "CHWY", "pct": 32.21, "tutar": 200000}, {"date": "2026-12-13", "slot": "13", "format": "B", "ticker": "CABO", "pct": 168.71, "tutar": 400000}, {"date": "2026-12-13", "slot": "15", "format": "A", "ticker": "SFIX", "pct": 55.06, "tutar": 0}, {"date": "2026-12-13", "slot": "18", "format": "B", "ticker": "IQ", "pct": 40.33, "tutar": 500000}, {"date": "2026-12-13", "slot": "19", "format": "A", "ticker": "TRLN", "pct": 46.9, "tutar": 0}, {"date": "2026-12-13", "slot": "2130", "format": "A", "ticker": "ALMS", "pct": 26.97, "tutar": 0}, {"date": "2026-12-13", "slot": "23", "format": "B", "ticker": "MEI", "pct": 26.1, "tutar": 300000}, {"date": "2026-12-14", "slot": "13", "format": "B", "ticker": "SFIX", "pct": 55.06, "tutar": 150000}, {"date": "2026-12-14", "slot": "15", "format": "A", "ticker": "LX", "pct": 39.55, "tutar": 0}, {"date": "2026-12-14", "slot": "18", "format": "B", "ticker": "CABO", "pct": 74.6, "tutar": 200000}, {"date": "2026-12-14", "slot": "19", "format": "A", "ticker": "TRLN", "pct": 61.74, "tutar": 0}, {"date": "2026-12-14", "slot": "2130", "format": "A", "ticker": "IH", "pct": 33.98, "tutar": 0}, {"date": "2026-12-14", "slot": "23", "format": "B", "ticker": "LANV", "pct": 71.62, "tutar": 100000}, {"date": "2026-12-15", "slot": "13", "format": "B", "ticker": "NXTC", "pct": 200.64, "tutar": 500000}, {"date": "2026-12-15", "slot": "15", "format": "A", "ticker": "TRLN", "pct": 60.31, "tutar": 0}, {"date": "2026-12-15", "slot": "18", "format": "B", "ticker": "SPWH", "pct": 105.8, "tutar": 300000}, {"date": "2026-12-15", "slot": "19", "format": "A", "ticker": "KYNB", "pct": 57.41, "tutar": 0}, {"date": "2026-12-15", "slot": "2130", "format": "A", "ticker": "LAES", "pct": 47.88, "tutar": 0}, {"date": "2026-12-15", "slot": "23", "format": "B", "ticker": "MBX", "pct": 68.87, "tutar": 400000}, {"date": "2026-12-16", "slot": "13", "format": "B", "ticker": "CABO", "pct": 79.07, "tutar": 150000}, {"date": "2026-12-16", "slot": "15", "format": "A", "ticker": "SPWH", "pct": 94.2, "tutar": 0}, {"date": "2026-12-16", "slot": "18", "format": "B", "ticker": "SKIL", "pct": 55.43, "tutar": 500000}]
+[
+ {
+  "date": "2026-12-08",
+  "slot": "13",
+  "format": "B",
+  "ticker": "AGXI",
+  "pct": 481,
+  "tutar": 100000
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "15",
+  "format": "A",
+  "ticker": "AGXI",
+  "pct": 481,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "18",
+  "format": "B",
+  "ticker": "ASPI",
+  "pct": 58,
+  "tutar": 200000
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "LANV",
+  "pct": 50,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "MBX",
+  "pct": 52.71,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "13",
+  "format": "B",
+  "ticker": "MOD",
+  "pct": 75.44,
+  "tutar": 300000
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "15",
+  "format": "A",
+  "ticker": "XTND",
+  "pct": 70.66,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "18",
+  "format": "B",
+  "ticker": "AGXI",
+  "pct": 55.25,
+  "tutar": 500000
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "19",
+  "format": "A",
+  "ticker": "MOD",
+  "pct": 70.51,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "XTND",
+  "pct": 67.49,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "23",
+  "format": "B",
+  "ticker": "XTND",
+  "pct": 51.91,
+  "tutar": 150000
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "13",
+  "format": "B",
+  "ticker": "MOD",
+  "pct": 70.93,
+  "tutar": 200000
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "15",
+  "format": "A",
+  "ticker": "CNEY",
+  "pct": 594.62,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "18",
+  "format": "B",
+  "ticker": "XTND",
+  "pct": 61.96,
+  "tutar": 400000
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "19",
+  "format": "A",
+  "ticker": "CABO",
+  "pct": 147.33,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "23",
+  "format": "B",
+  "ticker": "SFIX",
+  "pct": 48.09,
+  "tutar": 300000
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "13",
+  "format": "B",
+  "ticker": "IQ",
+  "pct": 40.33,
+  "tutar": 100000
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "15",
+  "format": "A",
+  "ticker": "CABO",
+  "pct": 83.72,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "18",
+  "format": "B",
+  "ticker": "SFIX",
+  "pct": 55.06,
+  "tutar": 500000
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "19",
+  "format": "A",
+  "ticker": "TRLN",
+  "pct": 46.9,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "ek-1918",
+  "format": "hikaye",
+  "ticker": "BIOA",
+  "pct": 33.03,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "LX",
+  "pct": 39.55,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "23",
+  "format": "B",
+  "ticker": "CHWY",
+  "pct": 32.21,
+  "tutar": 200000
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "13",
+  "format": "B",
+  "ticker": "CABO",
+  "pct": 168.71,
+  "tutar": 400000
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "15",
+  "format": "A",
+  "ticker": "SFIX",
+  "pct": 55.06,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "18",
+  "format": "B",
+  "ticker": "IQ",
+  "pct": 40.33,
+  "tutar": 500000
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "19",
+  "format": "A",
+  "ticker": "TRLN",
+  "pct": 46.9,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "ALMS",
+  "pct": 26.97,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "23",
+  "format": "B",
+  "ticker": "MEI",
+  "pct": 26.1,
+  "tutar": 300000
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "13",
+  "format": "B",
+  "ticker": "SFIX",
+  "pct": 55.06,
+  "tutar": 150000
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "15",
+  "format": "A",
+  "ticker": "LX",
+  "pct": 39.55,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "18",
+  "format": "B",
+  "ticker": "CABO",
+  "pct": 74.6,
+  "tutar": 200000
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "19",
+  "format": "A",
+  "ticker": "TRLN",
+  "pct": 61.74,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "IH",
+  "pct": 33.98,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "23",
+  "format": "B",
+  "ticker": "LANV",
+  "pct": 71.62,
+  "tutar": 100000
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "13",
+  "format": "B",
+  "ticker": "NXTC",
+  "pct": 200.64,
+  "tutar": 500000
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "15",
+  "format": "A",
+  "ticker": "TRLN",
+  "pct": 60.31,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "18",
+  "format": "B",
+  "ticker": "SPWH",
+  "pct": 105.8,
+  "tutar": 300000
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "19",
+  "format": "A",
+  "ticker": "KYNB",
+  "pct": 57.41,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "LAES",
+  "pct": 47.88,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "23",
+  "format": "B",
+  "ticker": "MBX",
+  "pct": 68.87,
+  "tutar": 400000
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "13",
+  "format": "B",
+  "ticker": "CABO",
+  "pct": 79.07,
+  "tutar": 150000
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "15",
+  "format": "A",
+  "ticker": "SPWH",
+  "pct": 94.2,
+  "tutar": 0
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "18",
+  "format": "B",
+  "ticker": "SKIL",
+  "pct": 55.43,
+  "tutar": 500000
+ }
+]
