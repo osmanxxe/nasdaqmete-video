@@ -1,13 +1,13 @@
 {
  "start": "2026-12-15",
- "balance": 25000,
+ "balance": 25005.480668649838,
  "position": {
-  "ticker": "RLAY",
-  "entry": 22.805,
-  "gain": 16.47089,
-  "time": "18:38",
-  "date": "2026-12-15",
-  "name": "Relay Therapeutics, Inc."
+  "ticker": "XENE",
+  "entry": 53.13,
+  "gain": 25.513817,
+  "time": "18:22",
+  "date": "2026-12-16",
+  "name": "Xenon Pharmaceuticals Inc."
  },
  "history": [
   {
@@ -17,6 +17,18 @@
    "entry": 22.805,
    "balance": 25000,
    "prev": null
+  },
+  {
+   "date": "2026-12-16",
+   "n": 2,
+   "ticker": "XENE",
+   "entry": 53.13,
+   "balance": 25005,
+   "prev": {
+    "ticker": "RLAY",
+    "close": 22.809999465942383,
+    "pct": 0.02
+   }
   }
  ],
  "bitti": false
