@@ -358,5 +358,13 @@
   "ticker": "XENE",
   "pct": 31.09,
   "tutar": 0
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "2130",
+  "format": "A",
+  "ticker": "CANG",
+  "pct": 46.15,
+  "tutar": 0
  }
 ]
