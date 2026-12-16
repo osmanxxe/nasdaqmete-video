@@ -326,5 +326,13 @@
   "ticker": "MBX",
   "pct": 68.87,
   "tutar": 400000
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "13",
+  "format": "B",
+  "ticker": "CABO",
+  "pct": 79.07,
+  "tutar": 150000
  }
 ]
