@@ -374,5 +374,13 @@
   "ticker": "FRVO",
   "pct": 30.24,
   "tutar": 200000
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "13",
+  "format": "B",
+  "ticker": "SKIL",
+  "pct": 103.34,
+  "tutar": 300000
  }
 ]
