@@ -382,5 +382,13 @@
   "ticker": "SKIL",
   "pct": 103.34,
   "tutar": 300000
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "15",
+  "format": "A",
+  "ticker": "CCOI",
+  "pct": 36.94,
+  "tutar": 0
  }
 ]
