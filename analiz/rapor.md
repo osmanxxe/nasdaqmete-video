@@ -1,46 +1,46 @@
-# Rapor 2026-12-15 10:17
+# Rapor 2026-12-17 10:17
 Yalnızca en az 24 saatlik gönderiler sayılır.
 
-## instagram: 18 gönderi, hatalı 0
-- son 4: izlenme 203, ort. izlenme sn 3.9, paylaşım 0.00, kaydetme 0.00, yorum 0.00
-- önceki: izlenme 339, ort. izlenme sn 3.9, paylaşım 0.00, kaydetme 0.07, yorum 0.00
-- medyan izlenme: 292
+## instagram: 23 gönderi, hatalı 3
+- son 4: izlenme 66, ort. izlenme sn 1.7, paylaşım 0.00, kaydetme 0.00, yorum 0.00
+- önceki: izlenme 303, ort. izlenme sn 3.9, paylaşım 0.00, kaydetme 0.05, yorum 0.00
+- medyan izlenme: 246
 
 | tarih (TR) | izlenme | x medyan | ort. sn | ilk satır |
 |---|---|---|---|---|
-| 12-07 20:30 | 426 | 1.5 | 4.3 | Dur dur, şunu duydun mu? Samsung dev bir şirket almak üzere  |
-| 12-08 13:30 | 330 | 1.1 | 3.7 | Pil geri dönüşümü yapan bir şirket dün borsayı karıştırdı, a |
-| 12-08 20:30 | 350 | 1.2 | 3.6 | Yüzünle imza atabileceğini söyleseler inanır mıydın? Bunu du |
-| 12-09 13:30 | 313 | 1.1 | 4.5 | Bir itirafım var: bu hisseyi kaçırdım ve sen de kaçırmış ola |
-| 12-09 20:30 | 306 | 1.0 | 3.5 | Dur dur, ayda bir iğne duydun mu? Bu haberle bir hisse bugün |
-| 12-10 13:30 | 279 | 1.0 | 3.7 | Krem şirketine dev teklif geldi, hissesi tek günde %43 uçtu  |
-| 12-10 20:30 | 210 | 0.7 | 3.3 | 30 binin vardı, haber bekliyordun… BIOA beklemedi 👀 |
-| 12-11 13:30 | 174 | 0.6 | 3.9 | 20 bin TL'n vardı, değil mi? Dün CNEY'de olanı duydun mu 👀 |
-| 12-11 20:30 | 246 | 0.8 | 4.4 | Faturayı geç ödedin mi hiç? CABO ödedi, bak ne oldu 👀 |
-| 12-12 13:30 | 174 | 0.6 | 3.7 | 100 bin TL'n yatarken bir Nasdaq hissesi haftada %52 yükseld |
-| 12-12 20:30 | 183 | 0.6 | 4.1 | 50 bin TL kanepeye gitti, bir Nasdaq hissesi haftada %136 yü |
-| 12-13 13:30 | 153 | 0.5 | 3.2 | 30 bin TL çatıya mı gitti? Bu hisse bu hafta %81 uçtu ☀️ |
-| 12-13 20:30 | 206 | 0.7 | 3.8 | İtiraf: ceket aldım, hissesi bir haftada %69 uçtu 🙈 |
-| 12-13 23:43 | 269 | 0.9 | 4.5 | Mehmet'in Okan'a 500.000 TL borcu var, cebinde 25.000 TL 😬 |
+| 12-10 13:30 | 281 | 1.1 | 3.6 | Krem şirketine dev teklif geldi, hissesi tek günde %43 uçtu  |
+| 12-10 20:30 | 210 | 0.9 | 3.3 | 30 binin vardı, haber bekliyordun… BIOA beklemedi 👀 |
+| 12-11 13:30 | 174 | 0.7 | 3.9 | 20 bin TL'n vardı, değil mi? Dün CNEY'de olanı duydun mu 👀 |
+| 12-11 20:30 | 246 | 1.0 | 4.4 | Faturayı geç ödedin mi hiç? CABO ödedi, bak ne oldu 👀 |
+| 12-12 13:30 | 181 | 0.7 | 3.8 | 100 bin TL'n yatarken bir Nasdaq hissesi haftada %52 yükseld |
+| 12-12 20:30 | 185 | 0.8 | 4.0 | 50 bin TL kanepeye gitti, bir Nasdaq hissesi haftada %136 yü |
+| 12-13 13:30 | 159 | 0.6 | 3.3 | 30 bin TL çatıya mı gitti? Bu hisse bu hafta %81 uçtu ☀️ |
+| 12-13 20:30 | 224 | 0.9 | 3.9 | İtiraf: ceket aldım, hissesi bir haftada %69 uçtu 🙈 |
+| 12-13 23:43 | 281 | 1.1 | 4.5 | Mehmet'in Okan'a 500.000 TL borcu var, cebinde 25.000 TL 😬 |
+| 12-14 13:30 | 140 | 0.6 | 3.2 | Bir gün -%21, ertesi gün +%27: panikle satan yandı mı? 🤯 |
+| 12-14 20:30 | 178 | 0.7 | 3.5 | Yarım dolarlık petrol hissesi bugün %21 zıpladı, ortada yeni |
+| 12-15 13:30 | 86 | 0.3 | 3.2 | Rıza'ya 40.000 TL'nin neye döndüğünü sorduk, cevap "uzun vad |
+| 12-15 19:00 | 0 | 0.0 | 0.0 | 1. GÜN / Mehmet'in Okan'a 500.000 TL borcu var 😬 |
+| 12-15 20:30 | 0 | 0.0 | 0.0 | Geçen hafta satan Murat'ı kimse teselli edemiyor 😭 SPWH bugü |
 
-## threads: 29 gönderi, hatalı 0
-- son 4: izlenme 8, ort. izlenme sn 0.0, paylaşım 0.00, kaydetme 0.00, yorum 3.00
-- önceki: izlenme 16, ort. izlenme sn 0.0, paylaşım 0.00, kaydetme 0.00, yorum 1.40
-- medyan izlenme: 7
+## threads: 40 gönderi, hatalı 7
+- son 4: izlenme 0, ort. izlenme sn 0.0, paylaşım 0.00, kaydetme 0.00, yorum 0.75
+- önceki: izlenme 13, ort. izlenme sn 0.0, paylaşım 0.00, kaydetme 0.00, yorum 1.81
+- medyan izlenme: 6
 
 | tarih (TR) | izlenme | x medyan | ort. sn | ilk satır |
 |---|---|---|---|---|
-| 12-11 23:00 | 9 | 1.3 | 0.0 | Bunu bugün kaç kişi fark etti? 👀 |
-| 12-12 13:00 | 7 | 1.0 | 0.0 | IQ 60 sentte, 5 günde %40 yukarı gitti. |
-| 12-12 15:00 | 6 | 0.9 | 0.0 | CABO 5 günde %83,72 uçtu, ama risk büyük. |
-| 12-12 18:00 | 5 | 0.7 | 0.0 | SFIX tek seansta %55,06 fırladı 🚀 |
-| 12-12 19:00 | 6 | 0.9 | 0.0 | TRLN yeni koduyla sahnede: 5 günde %46,9. |
-| 12-12 19:17 | 4 | 0.6 | 0.0 | Ortada açıklama yok, BIOA bir günde %26 uçtu. |
-| 12-12 21:30 | 6 | 0.9 | 0.0 | LX hissesi 5 günde %39,55 yükseldi. |
-| 12-12 23:00 | 5 | 0.7 | 0.0 | CHWY mama satarak 5 günde %32,21 yükseldi. |
-| 12-13 13:00 | 3 | 0.4 | 0.0 | CABO Cuma günü %168,71 yükseldi. |
-| 12-13 15:00 | 3 | 0.4 | 0.0 | SFIX Cuma %55,06 sıçradı. Eylülde tersi olmuştu. |
-| 12-13 18:00 | 4 | 0.6 | 0.0 | IQ: 43 sentten 60 sente, 5 günde %40,33 |
-| 12-13 19:00 | 4 | 0.6 | 0.0 | TRLN 5 günde %46,9: klinikte 3 ilaç adayı |
-| 12-13 21:30 | 6 | 0.9 | 0.0 | ALMS Cuma günü %26,97 yükseldi. |
-| 12-13 23:00 | 16 | 2.3 | 0.0 | MEI Cuma %26,10 yükseldi, bir gün önce çakılmıştı. |
+| 12-13 19:00 | 4 | 0.7 | 0.0 | TRLN 5 günde %46,9: klinikte 3 ilaç adayı |
+| 12-13 21:30 | 6 | 1.0 | 0.0 | ALMS Cuma günü %26,97 yükseldi. |
+| 12-13 23:00 | 16 | 2.7 | 0.0 | MEI Cuma %26,10 yükseldi, bir gün önce çakılmıştı. |
+| 12-14 13:00 | 6 | 1.0 | 0.0 | SFIX cuma günü %55,06 yükseldi. |
+| 12-14 15:00 | 5 | 0.8 | 0.0 | LX zarar açıkladı, sonra 5 günde %39,55 çıktı. |
+| 12-14 18:00 | 6 | 1.0 | 0.0 | CABO 5 günde %74,6 yükseldi. |
+| 12-14 19:00 | 1 | 0.2 | 0.0 | TRLN 5 günde %61,74: geçen hafta adı başkaydı |
+| 12-14 21:30 | 0 | 0.0 | 0.0 | IH 5 günde %33,98, ortada yeni haber yok. |
+| 12-14 23:00 | 0 | 0.0 | 0.0 | LANV 5 günde %71,62, belirgin haber yok. |
+| 12-15 13:00 | 0 | 0.0 | 0.0 | Ortada belirgin haber yok, hisse yaklaşık 3 katına çıktı 👇 |
+| 12-15 15:00 | 0 | 0.0 | 0.0 | TRLN son 5 günde %60 yükseldi, ortada büyük bir açıklama yok |
+| 12-15 18:00 | 0 | 0.0 | 0.0 | Sportsman's Warehouse (SPWH) %105,8 uçtu 🚀 |
+| 12-15 19:00 | 0 | 0.0 | 0.0 | KYNB bugün %57,41 yükseldi, ortada belirgin haber yok |
+| 12-15 21:30 | 0 | 0.0 | 0.0 | Belirgin haber yok, LAES 5 günde %47,88 arttı |
